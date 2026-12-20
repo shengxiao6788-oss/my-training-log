@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
   }
   const secret = getSecret();
   if (!secret) {
-    return res.status(500).json({ error: '请先在 Vercel 项目环境变量中设置 ACCESS_PASSWORD' });
+    return res.status(200).json({ ok: true });
   }
   let body = req.body;
   if (typeof body === 'string') {

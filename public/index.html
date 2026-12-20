@@ -344,7 +344,7 @@ body.looking{overflow:hidden}
 button.demobtn{height:36px;color:#105445;font-size:14px;white-space:nowrap;gap:5px;padding:5px 11px;border-radius:9px;background:#e3f2e6;border:1px solid #d2ead9}
 .demobtn:hover{background:#cfeacf}
 .demobtn svg{width:17px;height:17px}
-.demo-cover{position:absolute;width:217px;top:0;bottom:0;right:15%;color:white;flex-direction:column;gap:0;isolation:isolate}
+.demo-cover{position:absolute;width:217px;top:0;bottom:0;right:15%;z-index:2;color:white;flex-direction:column;gap:0;isolation:isolate;cursor:pointer}
 .demo-cover:before{content:"";position:absolute;inset:1% 2% 0;z-index:-1;background:radial-gradient(ellipse at center,#92deb238 2%,transparent 70%)}
 .demo-cover canvas{height:calc(100% - 14px);width:100%;position:absolute;top:0;left:0;filter:drop-shadow(0 6px 5px #08261b41)}
 .demo-cover span{font-size:12px;letter-spacing:.04em;font-weight:560;position:absolute;bottom:7px;padding:3px 10px;color:#fff;border:1px solid #c5ecd04a;background:#0d3d35ed;border-radius:9px;display:flex;align-items:center;gap:5px;white-space:nowrap}
@@ -569,7 +569,7 @@ function save(){
 }
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 function toast(t){clearTimeout(toastTimer);$('toast').textContent=t;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2450)}
-function modal(title,s){let m=$('modal');m.innerHTML=`<div class="modalhead"><h2 id="mtitle">${esc(title)}</h2>${square('close','x','关闭')}</div>`+s;if(!m.open)m.showModal();m.scrollTop=0}
+function modal(title,s){let m=$('modal');m.innerHTML=`<div class="modalhead"><h2 id="mtitle">${esc(title)}</h2>${square('close','x','关闭')}</div>`+s;if(!m.open){try{m.showModal()}catch(_){m.setAttribute('open','')}}m.scrollTop=0}
 function closeModal(){if($('modal').open)$('modal').close()}
 function confirmBox(title,txt,what,label,attr=''){modal(title,`<p>${esc(txt)}</p><div class="line confirm">${btn('close','取消')}${btn(what,label,'btn solid',attr)}</div>`)}
 function options(a,v,n,render=s=>s){return a.map(k=>`<option value="${esc(k)}"${v===k?' selected':''}>${esc(render(k)||n)}</option>`).join('')}
@@ -610,7 +610,7 @@ function art(){
 }
 function hero(){
  let n=state.day,d=day(),t=type(n);
- return `<section class="hero">${art()}${coverButton(byName[d.ex.find(x=>Object.hasOwn(byName,x.name))?.name])}<div class="daycontrols"><div class="kicker"><span class="stamp">DAY ${pad(n)}</span><span class="slash">/</span> 第 ${round(n)} 轮${d.complete?`<span class="stampdone">${icon('done')}已打卡</span>`:''}</div>
+ return `<section class="hero">${art()}${coverButton(byName[d.ex.find(x=>Object.prototype.hasOwnProperty.call(byName,x.name))?.name])}<div class="daycontrols"><div class="kicker"><span class="stamp">DAY ${pad(n)}</span><span class="slash">/</span> 第 ${round(n)} 轮${d.complete?`<span class="stampdone">${icon('done')}已打卡</span>`:''}</div>
  <div class="line">${btn('calendar',icon('cal')+'<span class="caltext">日历</span>','btn slim mobile','aria-label="训练日历"')}${square('day','left','前一天',`data-d="${n-1}" ${n===1?'disabled':''}`)}${square('day','right','后一天',`data-d="${n+1}" ${n===28?'disabled':''}`)}</div></div>
  <h1>${names[t]} <span>${n===1?'首日实训':focus[t]}</span></h1>
  <div class="hero-tail">${t===3?'练三休一，记录今天的活动和恢复感受。':`<span>${d.ex.length} 个动作</span><span>正式组 <strong id="nset"></strong></span><div id="meter" class="meter" aria-hidden="true"></div>`}</div></section>`
@@ -643,7 +643,7 @@ function exHTML(x,i){
  let is=opened.has(i);
  return `<section class="exercise card${is?' open':''}" id="ex${i}" data-i="${i}">
  <div class="exhead">${btn('toggle',`<span class="num" id="en${i}">${pad(i+1)}</span><span><strong>${esc(x.name)}</strong><small id="ec${i}">${esc(summary(x))}</small></span>`,'extoggle',`aria-expanded="${is}" aria-controls="inner${i}"`)}
- <div class="head-r">${Object.hasOwn(byName,x.name)?demoLink(byName[x.name]):""}${+x.rest===0?'':btn('timer',icon('timer')+esc(x.rest)+' 秒','timerbtn',`aria-label="${esc(x.name)} 休息计时 ${esc(x.rest)} 秒"`)}
+ <div class="head-r">${Object.prototype.hasOwnProperty.call(byName,x.name)?demoLink(byName[x.name]):""}${+x.rest===0?'':btn('timer',icon('timer')+esc(x.rest)+' 秒','timerbtn',`aria-label="${esc(x.name)} 休息计时 ${esc(x.rest)} 秒"`)}
  ${square('toggle','down','展开或收起 '+esc(x.name),`aria-expanded="${is}" aria-controls="inner${i}"`)}</div></div>
  <div class="inner" id="inner${i}">
  ${x.hint?`<p class="hint">${esc(x.hint)}</p>`:''}${previousTag(x,i)}
@@ -1450,15 +1450,18 @@ function setCover(){
  if(typeof requestAnimationFrame==='undefined')return;
  cancelAnimationFrame(coverFrame);
  let el=$('miniPose');if(!el||!el.dataset.key||!el.getContext)return;
- let k=el.dataset.key,vp=projector(el,k,true),start=performance.now(),last=-1000;
- function step(now){
-  if(!el.isConnected){vp.dispose();return}
-  if(!document.hidden&&!$('modal').open&&el.getBoundingClientRect().bottom>0&&now-last>64){
-   vp.draw(stageAt(k,reduced()?.34:((now-start+1210)%4650)/4650)[0]);last=now
+ try{
+  let k=el.dataset.key,vp=projector(el,k,true),start=performance.now(),last=-1000;
+  function step(now){
+   if(!el.isConnected){vp.dispose();return}
+   if(!document.hidden&&!$('modal').open&&el.getBoundingClientRect().bottom>0&&now-last>64){
+    try{vp.draw(stageAt(k,reduced()?.34:((now-start+1210)%4650)/4650)[0])}catch(_){}
+    last=now
+   }
+   if(!reduced())coverFrame=requestAnimationFrame(step)
   }
-  if(!reduced())coverFrame=requestAnimationFrame(step)
- }
- coverFrame=requestAnimationFrame(step)
+  coverFrame=requestAnimationFrame(step)
+ }catch(_){}
 }
 function closeViewer(){
  if(viewer){viewer.stop();viewer=null}
@@ -1473,12 +1476,15 @@ function allMoves(){
  function next(){
   if(!thumbs.length||!$('modal').open)return;
   const canvas=thumbs.shift();
-  if(canvas.isConnected){const app=projector(canvas,canvas.dataset.key,true);app.draw(.59);app.dispose();requestAnimationFrame(next)}
+  if(canvas.isConnected){
+   try{const app=projector(canvas,canvas.dataset.key,true);app.draw(.59);app.dispose()}catch(_){}
+   requestAnimationFrame(next)
+  }
  }
- requestAnimationFrame(next)
+ requestAnimationFrame(()=>requestAnimationFrame(next))
 }
 function showMovement(k){
- if(!Object.hasOwn(moves,k))return;
+ if(!Object.prototype.hasOwnProperty.call(moves,k))return;
  closeViewer();
  const [title,angle,target,secondary,setup,pull,back,mistake,doC,undoC]=moves[k];
  let fromFirst=reverseOrder(k);
@@ -1543,7 +1549,7 @@ function showMovement(k){
  $('scrub').oninput=e=>{pause(true);progress=+e.target.value/1000;draw()};
  const obs=new ResizeObserver(()=>{if(!killed)draw()});obs.observe(canvas);
  viewer={act,stop(){killed=true;obs.disconnect();cancelAnimationFrame(raf);engine.dispose()}};
- pause(paused);draw();raf=requestAnimationFrame(loop)
+ pause(paused);draw();requestAnimationFrame(()=>{if(!killed)draw()});raf=requestAnimationFrame(loop)
 }
 function hookDemo(){
  if(typeof window==='undefined'||!document.body)return;
@@ -1612,7 +1618,7 @@ function syncPanel(){
   }).join('')}</div>${btn('mine','冲突处用本机记录','btn solid')}${btn('remote','冲突处用云端记录','btn')}`;
  }
  modal('数据同步',`<div class="stack"><div class="syncbox"><b id="liveSync">${esc(syncText)}${syncReason?'。'+esc(syncReason):''}</b><p>${updatedWhen?'上次云端写入 '+new Date(updatedWhen).toLocaleString('zh-CN'):'还没有新的云端记录'}</p></div>${details}
- <p>在 iPhone 和 Mac 打开同一个私人网址并输入你的访问密码即可自动双向同步。输入后自动提交，切回页面时自动检查更新。</p>
+ <p>在 iPhone 和 Mac 打开同一个私人网址即可自动双向同步。输入后自动提交，切回页面时自动检查更新。</p>
  <p>断网时在已打开的页面继续填写，连接恢复后会重试。离线 HTML 文件独立保存记录。要把旧记录移到这里，请在原文件导出 JSON，再在此处从备份恢复。</p>
  ${syncText==='点击登录同步'?btn('openLogin','输入访问密码','btn solid'):btn('syncnow','立即同步','btn solid')}${btn('export','备份与导入','btn')}</div>`)
 }
@@ -1692,7 +1698,7 @@ async function exchange(force=false){
   if(dirtyToServer){retry=true;signalSync('待同步','work')}else signalSync('已同步')
  }catch(err){
   if(err.message==='race'){retry=true;signalSync('正在合并','work')}
-  else if(err.message==='signin'){signalSync('点击登录同步','bad','需要验证访问密码后才能同步云端');if(!$('modal').open)showLoginModal()}
+  else if(err.message==='signin'){signalSync('点击登录同步','bad','需要验证访问密码后才能同步云端');if(!loginPrompted&&!$('modal').open){loginPrompted=true;showLoginModal()}}
   else if(err.message==='invalid'||err.message==='size')signalSync('同步需检查','bad','已保留本机内容，请先下载备份')
   else if(err.message==='other')signalSync('另一个标签页已更改','bad','请先备份本页，再刷新')
   else signalSync('仅本机 · 待联网','bad','暂时无法连接，恢复后会自动重试')
@@ -1737,7 +1743,9 @@ function startSync(){
 
 
 // ===== Vercel 个人密码登录模块 =====
+let loginPrompted = false;
 function showLoginModal(msg = '') {
+  closeViewer();
   modal('输入访问密码', `<div class="stack">
     <p>验证一次后，当前设备会自动保持登录状态并同步云端记录。</p>
     <label class="form-field">访问密码<input id="loginPwd" type="password" autocomplete="current-password" placeholder="输入你在 Vercel 设置的 ACCESS_PASSWORD"></label>
@@ -1786,10 +1794,14 @@ document.addEventListener('keydown', e => {
   }
 });
 
+// 先绑定 3D 动作库和弹窗事件，再执行渲染，确保按钮永远可点
+hookDemo();
 if(!valid(state)){blocked=true;warn('数据格式异常，请先备份。')}
 opened=new Set([Math.max(0,day().ex.findIndex(x=>work(x).some(r=>!r.ok)))]);
-render();
-setStatus(blocked?'未保存':'已保存到本机');hookDemo();startSync()
+try{render()}catch(err){console.error('render error:',err)}
+setStatus(blocked?'未保存':'已保存到本机');
+startSync();
+
 
 </script>
 </body>

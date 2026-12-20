@@ -1,4 +1,4 @@
-const { isAuthorized, getSecret } = require('./_auth');
+const { isAuthorized } = require('./_auth');
 
 const STORE_KEY = 'ppl_training_log:v1';
 
@@ -10,20 +10,13 @@ function getRedisConfig() {
 
 async function redisCmd(args) {
   const { url, token } = getRedisConfig();
-  if (!url || !token) {
-    throw new Error('MISSING_REDIS_ENV');
-  }
+  if (!url || !token) throw new Error('MISSING_REDIS_ENV');
   const resp = await fetch(url, {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(args),
   });
-  if (!resp.ok) {
-    throw new Error(`REDIS_HTTP_${resp.status}`);
-  }
+  if (!resp.ok) throw new Error(`REDIS_HTTP_${resp.status}`);
   const data = await resp.json();
   if (data.error) throw new Error(data.error);
   return data.result;
@@ -46,9 +39,6 @@ async function readRecord() {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (!getSecret()) {
-    return res.status(500).json({ error: '请先在 Vercel 环境变量中配置 ACCESS_PASSWORD' });
-  }
   if (!isAuthorized(req)) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
@@ -60,12 +50,7 @@ module.exports = async function handler(req, res) {
       if (clientRev !== undefined && /^\d+$/.test(String(clientRev)) && Number(clientRev) === rec.revision && rec.revision > 0) {
         return res.status(200).json({ same: true, revision: rec.revision, touched: rec.touched });
       }
-      return res.status(200).json({
-        same: false,
-        revision: rec.revision,
-        touched: rec.touched,
-        body: rec.body,
-      });
+      return res.status(200).json({ same: false, revision: rec.revision, touched: rec.touched, body: rec.body });
     }
 
     if (req.method === 'PUT') {

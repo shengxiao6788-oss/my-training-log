@@ -1,7 +1,7 @@
 const crypto = require('crypto');
 
 const COOKIE_NAME = 'ppl_session';
-const MAX_AGE_SEC = 180 * 24 * 3600; // 180 days
+const MAX_AGE_SEC = 180 * 24 * 3600;
 
 function getSecret() {
   return (process.env.ACCESS_PASSWORD || '').trim();
@@ -35,7 +35,7 @@ function parseCookies(header) {
 
 function isAuthorized(req) {
   const secret = getSecret();
-  if (!secret) return false;
+  if (!secret) return true; // 未设置 ACCESS_PASSWORD 时允许免密直接同步
   const cookies = parseCookies(req.headers.cookie || '');
   const token = cookies[COOKIE_NAME];
   if (!token || !token.includes('.')) return false;
