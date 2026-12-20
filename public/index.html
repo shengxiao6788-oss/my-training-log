@@ -489,47 +489,63 @@ button.demobtn{height:36px;color:#105445;font-size:14px;white-space:nowrap;gap:5
 @media print{.demo-cover,.demobtn,.coach-modal,.all-modal{display:none!important}}
 
 
-/* ===== Mobile Bottom Navigation Bar (iPhone-optimized) ===== */
+/* ===== Mobile Floating Island Navigation (iOS Safari + PWA aware) ===== */
 .bottom-nav{display:none}
 @media(max-width:760px){
   header{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   header .tabs{display:none!important}
   .topin{height:54px}
-  .layout{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  /* 默认在手机浏览器（含 iOS Safari 悬浮地址栏）中预留足够底部空间 */
+  .layout{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
   .bottom-nav{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:4px;
     position:fixed;
-    left:0;right:0;bottom:0;
-    z-index:20;
-    background:rgba(255,255,255,.94);
-    backdrop-filter:blur(20px);
-    -webkit-backdrop-filter:blur(20px);
-    border-top:1px solid var(--line);
-    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
-    box-shadow:0 -4px 18px rgba(10,57,51,.06);
+    left:50%;
+    transform:translateX(-50%);
+    bottom:calc(76px + env(safe-area-inset-bottom));
+    width:min(344px, calc(100vw - 28px));
+    z-index:25;
+    padding:6px;
+    border-radius:999px;
+    background:rgba(11,68,58,.90);
+    backdrop-filter:blur(22px) saturate(160%);
+    -webkit-backdrop-filter:blur(22px) saturate(160%);
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 12px 32px rgba(8,36,30,.28), 0 2px 8px rgba(8,36,30,.14);
   }
   .bottom-nav button{
     flex-direction:column;
-    gap:3px;
-    min-height:48px;
-    border-radius:12px;
-    color:var(--sub);
+    gap:2px;
+    min-height:46px;
+    border-radius:999px;
+    color:rgba(255,255,255,.78);
     font-size:11px;
     font-weight:600;
-    padding:4px 2px;
-    transition:transform .12s,background .15s,color .15s;
+    padding:5px 4px;
+    transition:transform .14s cubic-bezier(.2,.8,.2,1), background .18s, color .18s;
   }
-  .bottom-nav button svg{width:21px;height:21px}
+  .bottom-nav button svg{width:19px;height:19px}
   .bottom-nav button.active{
-    color:var(--pine);
-    background:#e9f4ec;
+    color:#0b443a;
+    background:#d9fa85;
+    font-weight:750;
+    box-shadow:0 2px 8px rgba(217,250,133,.28);
   }
-  .bottom-nav button:active{transform:scale(.94)}
-  #timerbox{bottom:calc(72px + env(safe-area-inset-bottom))}
-  .toast{bottom:calc(74px + env(safe-area-inset-bottom))}
-  body:has(#timerbox:not([hidden])) .toast{bottom:calc(138px + env(safe-area-inset-bottom))}
+  .bottom-nav button:active{transform:scale(.92)}
+  #timerbox{bottom:calc(144px + env(safe-area-inset-bottom));z-index:24}
+  .toast{bottom:calc(146px + env(safe-area-inset-bottom))}
+  body:has(#timerbox:not([hidden])) .toast{bottom:calc(206px + env(safe-area-inset-bottom))}
   .mobile-save .btn, .mobile-save button[data-a="calendar"]{display:none}
+}
+/* 添加到主屏幕（PWA 全屏模式，无 Safari 底部地址栏）时自动下沉贴合底部安全区 */
+@media(max-width:760px) and (display-mode: standalone){
+  .layout{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  .bottom-nav{bottom:calc(14px + env(safe-area-inset-bottom))}
+  #timerbox{bottom:calc(82px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body:has(#timerbox:not([hidden])) .toast{bottom:calc(144px + env(safe-area-inset-bottom))}
 }
 @media print{.bottom-nav{display:none!important}}
 
