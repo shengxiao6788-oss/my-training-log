@@ -1,0 +1,9 @@
+{
+  "name": "ppl-training-log-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D Push/Pull/Legs Training Log with Vercel Serverless + Upstash Redis Sync",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

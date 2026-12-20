@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="private">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>推拉腿训练日志 · 3D 动作指导</title>
+<meta name="theme-color" content="#103d37">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="训练日志">
+
+<style>
+:root{--bg:#f3f5f2;--ink:#142f2b;--sub:#577069;--line:#dce5df;--muted:#71837c;--pine:#0b443a;--accent:#d9fa85;--soft:#edf6eb;--green:#167052;--round:17px;--shadow:0 2px 5px #103a2904}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;min-width:0;color:inherit;max-width:100%;-webkit-tap-highlight-color:transparent}
+button,summary,select,input[type=date]{cursor:pointer}
+button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;background:none;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+button:disabled{opacity:.36;cursor:default}
+svg{width:19px;height:19px;flex:none;vertical-align:middle}
+h1,h2,h3,p{margin:0} h1,h2,h3{line-height:1.35}h2{font-size:19px}h3{font-size:16px}
+p{overflow-wrap:anywhere}
+input,textarea,select{border:1px solid #d9e3dc;border-radius:9px;background:#fafcf9;padding:8px 10px;font-size:16px;outline:none;appearance:none;-webkit-appearance:none;width:100%;line-height:1.45;display:block;min-height:43px}
+select{padding-right:20px;background-image:url("data:image/svg+xml,%3Csvg width='12' height='6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 1L6 5L10 1' stroke='%23577069' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center}
+textarea{resize:vertical;min-height:76px}input[type=number]{appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+input:invalid{border-color:#b65032;background:#fff9f3}
+input::placeholder,textarea::placeholder{color:#83918d;font-size:14px;font-weight:400}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px #c6efd2;background:white;border-color:#409972}
+button:focus-visible,summary:focus-visible{outline:3px solid #5cba86;outline-offset:2px}
+[hidden]{display:none!important}
+small,.small{font-size:13px;color:var(--sub)}
+.mono,.count,.mini-stat,.date,.stamp,.num,.digits{font-family:"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.line,.stack,.brand,.actions,.topin,.tabs,.today,.ops,.toolbar,.name,.kicker,.media,.hero-tail,.setadd,.daycontrols,.reviewbar,.card-title,.stathead,.modalhead,.rd{display:flex;align-items:center;gap:10px}
+.spread,.daycontrols,.toolbar,.card-title,.stathead,.modalhead{justify-content:space-between}
+.stack{align-items:stretch;flex-direction:column}
+.card{border:1px solid var(--line);border-radius:var(--round);background:white;box-shadow:var(--shadow);min-width:0}
+.pad{padding:21px 22px}
+.btn{min-height:41px;border:1px solid var(--line);background:white;padding:8px 14px;font-size:14px;border-radius:10px;white-space:nowrap}
+.btn.solid{color:white;background:var(--pine);border-color:var(--pine)}
+.btn.subtle{color:var(--pine);background:#f0f5f1;border-color:#edf3ee}
+.btn.danger{color:#a63a1b}
+.bare{font-size:13px;color:var(--green);min-height:33px}
+.square{width:36px;height:36px;flex:none;border-radius:10px}
+.slim{min-height:35px;font-size:13px;padding:6px 10px;border-radius:9px}
+header{border-bottom:1px solid var(--line);background:#fff}
+.topin,.layout{width:min(1170px,93%);margin:auto}
+.topin{height:76px;gap:44px;justify-content:space-between}
+.brand{font-size:21px;letter-spacing:.015em;font-weight:800;gap:12px;white-space:nowrap}
+.logo{width:39px;height:39px;background:var(--pine);border-radius:12px;display:grid;place-items:center}
+.logo svg{width:29px;height:29px}
+.tabs{height:100%;gap:28px;flex:1;margin-left:24px}
+.tabs button{position:relative;font-size:15px;height:100%;color:var(--sub);font-weight:500;gap:7px}
+.tabs button.active{color:var(--pine);font-weight:750}
+.tabs button.active:after{content:"";position:absolute;bottom:0;background:var(--pine);width:100%;height:3px;left:0;border-radius:4px 4px 0 0}
+.actions{gap:18px}
+.save{color:var(--sub);font-size:12.5px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.save:before{width:7px;height:7px;content:"";background:#36a876;border-radius:50%}
+.warning,.toast{line-height:1.5;padding:12px 15px;border-radius:12px;font-size:14px}
+.warning{background:#fff0d8;color:#884417;margin:14px auto 0;width:min(1170px,93%)}
+.layout{display:grid;grid-template-columns:294px minmax(0,1fr);gap:26px;align-items:start;margin-top:27px;padding-bottom:94px}
+aside{min-width:0;display:grid;gap:16px;position:sticky;top:10px}
+.calhead{font-size:19px;font-weight:750}
+.calhead small{font-size:12px;font-weight:500}
+.cal-top{padding:20px 19px 18px}
+progress{appearance:none;-webkit-appearance:none;border:0;border-radius:50px;height:6px;width:100%;display:block;overflow:hidden;margin:14px auto;background:#e9eeea;color:var(--green)}
+progress::-webkit-progress-bar{background:#e9eeea}progress::-webkit-progress-value{background:var(--green);border-radius:50px}progress::-moz-progress-bar{border-radius:50px;background:var(--green)}
+.mini-stat{font-weight:700;font-size:16px}.mini-stat span{color:#7b8983;font-weight:500}
+.cal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:16px}
+.cal-grid .weekday{text-align:center;font-size:13px;color:var(--sub);padding:1px 0 3px}
+.cal-grid button{border-radius:10px;font:600 15px/1 Arial,sans-serif;height:41px;background:#f4f7f4;position:relative;color:#2a4941;border:1px solid transparent}
+.cal-grid button.rest{color:#788680;background:#fafbf9;border-color:#e9eeea}
+.cal-grid button.finished{background:#def2e4;color:#166346}
+.cal-grid button.current{background:var(--pine);color:white;border-color:var(--pine)}
+.cal-grid button svg{position:absolute;right:4px;top:3px;width:12px;height:12px;stroke-width:3px}
+.cal-grid button.partial:after{content:'';position:absolute;bottom:4px;width:5px;height:5px;border-radius:99px;background:#da973a}
+.legend{display:flex;gap:15px;justify-content:center;margin-top:17px;color:var(--sub);font-size:12px}
+.legend span{display:flex;align-items:center;gap:5px}
+.key{width:9px;height:9px;border-radius:3px;display:inline-block;background:var(--pine)}
+.key.fin{background:#c2e9cb}.key.part{border-radius:100%;background:#da973a;width:7px;height:7px}
+.cal-bottom{border-top:1px solid var(--line);display:flex;padding:7px 14px;justify-content:center}
+.cal-bottom button{min-height:34px;font-size:13px;color:var(--green);width:100%}
+.help{padding:18px 19px}
+.help p{margin:9px 0;color:var(--sub);font-size:13px;line-height:1.8}
+.help svg{width:17px;height:17px}
+.help strong{color:var(--pine)}
+main{min-width:0}
+.hero{border-radius:var(--round);position:relative;background:linear-gradient(110deg,#0a3933 5%,#105346 100%);overflow:hidden;color:#fff;padding:23px 27px 24px;isolation:isolate}
+.hero-art{width:350px;height:100%;position:absolute;right:0;top:0;z-index:-1;pointer-events:none;opacity:.83}
+.kicker{color:var(--accent);font-size:13px;gap:11px;font-weight:650}
+.kicker .stamp{font-size:14px;font-weight:750;letter-spacing:.09em}
+.slash{opacity:.55;font-weight:400}
+.hero h1{display:flex;align-items:center;gap:15px;font-size:33px;font-weight:750;margin:8px 0 19px;letter-spacing:.025em}
+.hero h1 span{font-size:19px;font-weight:500;color:#e3f3e9;letter-spacing:.04em;border-left:1px solid #ffffff4d;line-height:1;padding-left:15px}
+.hero-tail{gap:16px;font-size:14px;color:#e8f7ef}
+.hero-tail strong{font-weight:700;color:var(--accent)}
+.daycontrols button{color:#fff;background:#ffffff12;border:1px solid #ffffff45}
+.daycontrols .line{gap:8px}
+.hero .meter{height:7px;display:flex;gap:4px;max-width:202px;flex:1}
+.meter i{flex:1;background:#ffffff42;border-radius:4px}
+.meter i.on{background:var(--accent)}
+.stampdone{border-radius:6px;background:var(--accent);color:var(--pine);padding:2px 7px;font-size:13px;display:inline-flex;gap:4px;align-items:center}
+.stampdone svg{width:15px;height:15px}
+.toolbar{padding:16px 1px;gap:8px;flex-wrap:wrap}
+.toolbar .datefield{display:flex;align-items:center;gap:9px;min-height:37px;font-size:14px;flex:none}
+.datefield input{padding:3px 7px;background:white;width:150px;font-size:14px;min-height:36px;line-height:1.3;display:block}
+.ops{gap:8px}
+.exlist{display:flex;flex-direction:column;gap:14px}
+.exercise{overflow:hidden;scroll-margin:16px}
+.exhead{display:flex;align-items:center;justify-content:space-between;padding:17px 21px;gap:12px}
+.extoggle{flex:1;min-width:0;justify-content:flex-start;gap:13px;text-align:left}
+.extoggle .num{border-radius:11px;background:#eaf2ed;color:#175747;font-size:16px;flex:none;width:42px;height:42px;display:grid;place-items:center;font-weight:750}
+.extoggle .num.hit{background:var(--pine);color:var(--accent)}
+.extoggle strong{font-size:18px;overflow-wrap:anywhere;line-height:1.4}
+.extoggle small{display:block;font-weight:450;margin-top:3px;font-size:13px}
+.head-r{display:flex;align-items:center;gap:12px;color:var(--sub)}
+.head-r .timerbtn{min-height:35px;font-size:13px;border-radius:8px;background:#f3f6f3;padding:5px 10px;gap:6px;white-space:nowrap;font-weight:500}
+.head-r .timerbtn svg{width:16px;height:16px}
+.head-r .square{width:28px}
+.head-r .square svg{transition:transform .2s}
+.exercise.open .head-r .square svg{transform:rotate(180deg)}
+.inner{display:none;margin:0 21px 15px}
+.exercise.open .inner{display:block}
+.hint{font-size:14px;color:#48625a;margin-bottom:15px;line-height:1.75}
+.prev{margin:0 0 12px;background:#eff6ed;border-radius:10px;color:#1c5645;padding:8px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 15px;line-height:1.5;font-size:13px}
+.prev button{margin-left:auto;min-height:29px;text-align:right;font-size:13px}
+.prev b{font-weight:600}
+.setgrid{display:grid;grid-template-columns:76px minmax(78px,1fr) minmax(60px,.8fr) minmax(75px,.82fr) minmax(138px,2.8fr) 46px;gap:11px;align-items:center}
+.labels{border-top:1px solid #e6ece8;padding:12px 0 4px;color:var(--sub);font-size:13px;text-align:center}
+.labels .left{text-align:left;padding-left:6px}
+.labels button{font-size:13px;font-weight:400;gap:4px}
+.labels svg{width:14px;height:14px}
+.set{margin-top:7px;position:relative}
+.set input,.set select{text-align:center;text-align-last:center;font-weight:550;padding-left:4px;padding-right:4px}
+.set input{text-align-last:auto}
+.set select{font-size:15px;padding-right:16px}
+.set .kind{font-size:13px;color:#496058;background-color:#f0f4f1;border-color:transparent;background-position:right 5px center}
+.set .kind.alt{background-color:#fcf1da;color:#835622}
+.set.done input,.set.done select,.set.done textarea{background-color:#f1f9f3;border-color:#d6eada}
+.set .feel{resize:vertical;min-height:43px;height:43px;padding:9px 10px;font-size:15px;line-height:1.5}
+.set .tick{width:42px;height:42px;color:#a0b3a8;border-radius:11px;border:1.5px solid #d6e1d9;justify-self:center}
+.set .tick svg{stroke-width:2.6px;width:20px;height:20px}
+.set.done .tick{color:#fff;background:var(--green);border-color:var(--green)}
+.setadd{margin-top:12px;gap:16px;flex-wrap:wrap}
+.setadd button{min-height:36px;font-size:13px;color:#23634e;gap:4px;font-weight:550}
+.setadd svg{width:16px;height:16px}
+.setadd .del{margin-left:auto;color:var(--sub)}
+.subtle-text{color:var(--sub);font-size:13px}
+.empty{background:#f5f8f5;padding:15px;color:var(--sub);border-radius:10px;font-size:14px}
+.addex{width:100%;font-size:15px;min-height:49px;background:#fcfefb;border:1px dashed #b5cabc;color:#366453;border-radius:13px}
+.daynote{margin:18px 0 0}
+.notefields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0 12px}
+.form-field{min-width:0;text-align:left;font-size:13px;color:#4d675f;display:block}
+.form-field input,.form-field textarea,.form-field select{margin-top:6px;color:var(--ink)}
+.finish{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:16px;flex-wrap:wrap}
+.finish .btn{min-height:46px;padding:11px 21px;font-size:15px}
+.restcopy{display:grid;gap:16px}
+.restcopy p,.readme p{font-size:14px;color:var(--sub);line-height:1.8;margin-top:6px}
+.notice{font-size:13px;color:var(--sub);text-align:center;margin-top:16px}
+.modalhead{margin-bottom:12px}.modalhead h2{font-size:20px}
+dialog{padding:23px 25px;max-width:min(520px,94vw);max-height:89dvh;width:100%;border:0;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 16px 90px #051f1c38}
+dialog::backdrop{background:#071e1c72;backdrop-filter:blur(3px)}
+dialog .stack{gap:13px}dialog .desc,dialog p{font-size:14px;color:var(--sub);line-height:1.75}
+dialog .action{border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;justify-content:flex-start;text-align:left;gap:13px}
+dialog .action small{display:block;margin-top:2px;font-weight:450;white-space:normal}
+dialog .action svg{width:22px;height:22px;color:var(--green)}
+dialog .cal-top{padding:0 0 20px}
+dialog .cal-grid button{height:46px}
+dialog .sharetext{min-height:220px;font-size:15px}
+dialog .confirm{margin-top:17px;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+dialog .confirm .btn{min-width:88px}
+dialog .readme{display:flex;gap:15px;flex-direction:column}
+dialog h3{font-size:15px;color:var(--pine)}
+.toast,#timerbox{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));max-width:94%;display:flex;align-items:center;justify-content:center;background:#103e35;color:white;box-shadow:0 10px 25px #0d302522}
+.toast{width:max-content;max-width:93vw;font-weight:500;line-height:1.6;z-index:11;pointer-events:none}
+body:has(#timerbox:not([hidden])) .toast{bottom:104px}
+#timerbox{width:max-content;padding:9px 12px;gap:12px;border-radius:18px;white-space:nowrap}
+#timerbox .digits{font-size:23px;font-weight:600;min-width:61px;letter-spacing:.04em;color:var(--accent)}
+#timerbox button{border:1px solid #ffffff39;color:white;border-radius:10px;font-size:14px;min-width:42px;height:38px;padding:4px 9px}
+#timerbox .tt{font-size:13px;margin-left:4px}
+.reviewbar{justify-content:space-between;margin:1px 0 15px;flex-wrap:wrap}
+.reviewbar h1{font-size:25px}.reviewbar select{max-width:226px;background-color:white}
+.statline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 14px;color:#e3f3e9;background:var(--pine);border-radius:var(--round);margin-bottom:17px}
+.statline div{text-align:center;border-right:1px solid #ffffff35;font-size:13px}.statline div:last-child{border:0}
+.statline b{display:block;font:700 28px/1.4 Arial;color:var(--accent)}
+.recard{margin-bottom:16px}
+.history{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+.history h3{color:var(--pine)}
+.history .rd{margin-top:7px;font-size:14px;display:grid;grid-template-columns:55px 155px 92px minmax(0,1fr);gap:7px}
+.history .rd span{overflow-wrap:anywhere}
+.history .rd .historynote{white-space:pre-wrap;color:var(--sub)}
+.weekrow{display:grid;grid-template-columns:50px 1fr 1fr 1fr 1fr 1fr;gap:10px;text-align:center;align-items:center;margin-top:12px;font-size:14px}
+.weekrow input{padding-left:3px;padding-right:3px;text-align:center}
+.weekrow .form-field{text-align:center}.weekrow .form-field span,.weekrow .wl{display:none}
+.weekrow.head{margin-top:16px;color:var(--sub);font-size:13px}
+.week{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.week:last-child{border-bottom:0;padding-bottom:0}
+.week .wnotes{font-size:14px;margin-top:9px;min-height:37px;padding:6px 10px}
+.mobile{display:none}
+@media(hover:hover){
+button:not(:disabled):hover{background-color:#f0f5ef;color:#174d40}
+.tabs button:hover,.brand:hover{background:transparent!important}
+.btn.solid:hover,.cal-grid button.current:hover{background:#17604f;color:white}
+.daycontrols button:not(:disabled):hover,#timerbox button:hover{background-color:#ffffff36;color:white}
+.cal-grid button:hover{border-color:#608b77}
+.set .tick:hover{border-color:#448462;color:#196549}
+.set.done .tick:hover{background:#11503d;color:white}
+.extoggle:hover{background:transparent!important}
+}
+@media(max-width:1060px){
+.layout{grid-template-columns:244px minmax(0,1fr);gap:16px}
+.topin,.layout{width:96%}
+.topin{gap:20px}.tabs{margin-left:10px}.hero{padding:20px 21px}
+.setgrid{grid-template-columns:65px minmax(70px,1fr) minmax(52px,.85fr) minmax(68px,.9fr) minmax(118px,2.5fr) 42px;gap:8px}
+.inner{margin-left:16px;margin-right:16px}.exhead{padding-left:16px;padding-right:16px}
+.legend{gap:9px}
+.cal-top,.help{padding:16px 14px}
+}
+@media(max-width:890px){
+aside{display:none}
+.layout{display:block;width:min(94%,780px);margin-top:18px}
+.topin{width:94%;height:66px}
+.mobile{display:inline-flex}
+.brand{font-size:19px}
+.actions{gap:10px}.tabs{gap:14px}
+.tabs button{font-size:14px}
+.hero-art{right:-30px}.save{font-size:12px}
+.tabs button svg{display:none}
+}
+@media(max-width:680px){
+:root{--round:15px}
+body{font-size:14px}
+.topin{height:59px;width:calc(100% - 28px);gap:10px}
+.logo{width:32px;height:32px;border-radius:10px}.logo svg{width:24px;height:24px}
+.brand{font-size:17px;gap:7px}
+.tabs{gap:17px;justify-content:center;margin-left:auto;flex:none}
+.tabs button{font-size:14px;gap:0}
+.tabs .long,.actions .long,.actions .save,.wide{display:none}
+.actions{gap:5px}
+.actions .btn{font-size:13px;gap:4px;padding:6px 9px;min-height:34px}
+.actions svg{width:16px;height:16px}
+.layout{width:calc(100% - 24px);margin-top:12px}
+.hero{padding:15px 16px 18px}
+.hero-art{right:-68px;width:253px;opacity:.61}
+.hero h1{font-size:28px;gap:12px;margin:5px 0 14px}
+.hero h1 span{font-size:17px;padding-left:12px}
+.hero .meter{max-width:120px;height:6px;gap:3px}
+.hero-tail{font-size:13px;gap:10px}.kicker{font-size:12px;gap:8px}
+.kicker .stamp{font-size:12.5px}.daycontrols .square{width:33px;height:33px;border-radius:9px}
+.daycontrols .line{gap:5px}.daycontrols .btn{min-height:33px}
+.toolbar{padding:12px 1px}
+.toolbar .datefield{gap:6px;font-size:13px}
+.datefield input{font-size:16px;width:148px;min-height:36px;padding-left:6px}
+.toolbar .btn{font-size:13px;padding:6px 10px;min-height:36px}
+.toolbar .ops{gap:5px}
+.btn svg{width:16px;height:16px}
+.exlist{gap:12px}
+.exhead{gap:6px;padding:14px}
+.extoggle{gap:10px}
+.extoggle .num{width:35px;height:38px;font-size:15px;border-radius:10px}
+.extoggle strong{font-size:17px}
+.extoggle small{font-size:12px;margin-top:2px}
+.head-r{gap:5px}
+.head-r .timerbtn{padding:5px 8px;font-size:12px;gap:4px;min-height:34px}
+.head-r .timerbtn svg{width:15px}
+.head-r .square{width:24px}
+.inner{margin:0 14px 10px}
+.hint{font-size:13px;line-height:1.7;margin-bottom:12px}
+.setgrid{grid-template-columns:60px minmax(56px,1.12fr) minmax(44px,.9fr) minmax(60px,1fr) 42px;gap:7px}
+.labels{font-size:12px;padding-top:11px;padding-bottom:0}
+.labels .left{display:none}
+.labels button{font-size:12px}
+.set{margin:6px 0 8px}
+.set+.set{border-top:1px solid #e8ede9;padding-top:11px}
+.set .feel{grid-column:1/-1;grid-row:2;resize:vertical;font-size:16px;min-height:40px;height:40px;padding:7px 10px}
+.set .tick{grid-column:5;grid-row:1}
+.set select{font-size:16px;background-position:right 3px center;padding-left:0;padding-right:12px}
+.set .kind{font-size:14px;background-position:right 3px center}
+.setadd{margin-top:4px;gap:13px}
+.setadd button{min-height:39px}
+.pad{padding:17px 14px}
+h2{font-size:17px}
+dialog{padding:18px}
+#timerbox{gap:7px;padding:9px 10px}
+#timerbox .tt{display:none}
+.weekrow.head{display:none}
+.weekrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0}
+.week .wnotes{font-size:16px;min-height:42px}
+.weekrow .form-field span,.weekrow .wl{display:block;font-size:12px;color:var(--sub);line-height:1.8}
+.week{padding:13px 0}
+.history .rd{grid-template-columns:53px 1fr 84px}
+.history .rd .historynote:not(:empty){grid-column:1/-1;margin:-2px 0 6px 0}
+.history .rd .historynote:empty{display:none}
+.reviewbar h1{font-size:21px}
+.reviewbar select{font-size:15px;max-width:60%}
+.mobile-save{display:flex;justify-content:space-between;align-items:center;padding:8px 3px 0}
+.mobile-save button{font-size:12px;font-weight:500;color:var(--sub);gap:4px}
+.mobile-save button svg{width:15px;height:15px}
+.nogap{margin-top:0}
+}
+@media(min-width:681px){.mobile-save{display:none}}
+@media(max-width:380px){
+.brand{font-size:15px}.tabs{gap:12px}.actions .btn{padding:6px}.logo{width:29px;height:30px}
+.caltext{display:none}.daycontrols .btn{padding:5px 9px}.head-r .timerbtn{padding:4px 6px}
+.toolbar .datefield>span,.ops .shareword,.helpicon{display:none}
+.extoggle .num{width:30px}.extoggle strong{font-size:15px}.extoggle{gap:6px}
+.setgrid{grid-template-columns:54px minmax(48px,1fr) minmax(41px,.9fr) minmax(52px,1fr) 38px;gap:4px}
+.set .tick{width:38px}.set .kind{font-size:12px}.set select{font-size:14px}
+.exhead{padding:12px 10px}.inner{margin:0 10px 10px}.setadd{gap:10px}.setadd button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,aside,.toolbar,.finish,.setadd,.timerbtn,.daycontrols button,.mobile,.addex,#timerbox,.toast,.head-r,.mobile-save{display:none!important}body{background:white}.layout{display:block;width:100%;padding-bottom:0}.hero{color:var(--ink);background:none}.hero *{color:var(--ink)!important}.hero-art{display:none}.inner{display:block}.card{break-inside:avoid}input,select,textarea{background:transparent}.setgrid{grid-template-columns:62px 65px 55px 65px 1fr 44px}.exercise{overflow:visible}}
+
+@media(max-width:680px){
+  .toolbar .ops .shareword{display:none}
+  .toolbar .btn{gap:4px;padding:6px 8px}
+  .toolbar{gap:6px}
+  .head-r .square{width:22px}
+  .set .kind{font-size:13px}
+  .setadd{gap:11px}
+  .setadd button{font-size:12px}
+  .hero .daycontrols button{background:#174e44ed}
+  .set .feel::placeholder{font-size:13px}
+}
+@media(max-width:400px){.toolbar .datefield>span{display:none}.extoggle small{font-size:11.5px}}
+@media(max-width:360px){
+  .toolbar .ops .mobile{display:none}
+  .toolbar .datefield input{width:137px;font-size:15px}
+  .setadd{gap:7px}
+  .setadd svg{width:13px}
+  .setadd .del svg{display:none}
+  .head-r .timerbtn svg{display:none}
+  .setadd button{gap:2px}
+  .extoggle small{font-size:11px}
+}
+@media(min-width:681px){.ops .shareword{margin-right:-7px}}
+:root{--forest:#103d37}
+body{font-size:16px}
+.tabs button[data-a=library]{gap:6px}
+body.looking{overflow:hidden}
+button.demobtn{height:36px;color:#105445;font-size:14px;white-space:nowrap;gap:5px;padding:5px 11px;border-radius:9px;background:#e3f2e6;border:1px solid #d2ead9}
+.demobtn:hover{background:#cfeacf}
+.demobtn svg{width:17px;height:17px}
+.demo-cover{position:absolute;width:217px;top:0;bottom:0;right:15%;color:white;flex-direction:column;gap:0;isolation:isolate}
+.demo-cover:before{content:"";position:absolute;inset:1% 2% 0;z-index:-1;background:radial-gradient(ellipse at center,#92deb238 2%,transparent 70%)}
+.demo-cover canvas{height:calc(100% - 14px);width:100%;position:absolute;top:0;left:0;filter:drop-shadow(0 6px 5px #08261b41)}
+.demo-cover span{font-size:12px;letter-spacing:.04em;font-weight:560;position:absolute;bottom:7px;padding:3px 10px;color:#fff;border:1px solid #c5ecd04a;background:#0d3d35ed;border-radius:9px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.demo-cover span svg{width:12px;height:12px;color:var(--accent)}
+.demo-cover:hover{background-color:transparent!important}.demo-cover:hover span{outline:1px solid var(--accent)}
+.hero:has(.demo-cover) .hero-art{opacity:.37}
+.hero:has(.demo-cover) .hero-tail{max-width:50%}
+.hero .daycontrols{position:relative;z-index:1;pointer-events:none}.hero .daycontrols button{pointer-events:auto}
+.hero h1,.hero-tail{pointer-events:none}
+.hero .daycontrols button{background:#174e44d4}
+.header-sync{gap:6px;background:transparent!important;font-size:14px}
+.save{font-size:13px;cursor:pointer;background:none;padding:4px 0;border:0}
+.save[data-mode=bad]{color:#9c441d}
+.save[data-mode=bad]:before{background:#c15d2f}
+.save[data-mode=work]:before{background:#e9a740}
+.daynote .finish .btn.solid{min-width:140px}
+.coach-modal,.all-modal{width:min(970px,95vw);max-width:95vw;padding:0;border-radius:22px;overscroll-behavior:contain;max-height:min(940px,93dvh)}
+.coach-modal .modalhead,.all-modal .modalhead{margin:0;padding:15px 22px;border-bottom:1px solid var(--line);background:white;position:sticky;top:0;z-index:3}
+.coach-modal .modalhead .square,.all-modal .modalhead .square{background:#f1f6f3}
+.coach-modal .modalhead h2,.all-modal .modalhead h2{font-size:22px}
+.coach-modal .modalhead h2:before{content:"3D";font-size:14px;vertical-align:3px;padding:4px 9px;letter-spacing:.035em;background:var(--pine);border-radius:7px;color:#d8fa85;margin-right:11px}
+.coach-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:18px 20px 0;align-items:start}
+.model-side{border-radius:16px;border:1px solid #dde8e3;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 46% 36%,#f8fcf8 0%,#ecf4ef 60%,#e0ece6 100%)}
+.stage{position:relative;width:100%;height:clamp(325px,50vh,486px)}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas:active{cursor:grabbing}
+.viewbar,.captionbar,.transport,.keys,.demotail{display:flex;align-items:center;gap:8px}
+.viewbar{padding:12px 12px 0;gap:5px}
+.viewbtn{border-radius:9px;padding:7px 11px;font-size:14px;color:#245c51;white-space:nowrap;min-height:36px;font-weight:550}
+.viewbtn.active{color:#fff;background:#155248}
+.enlarger{margin-left:auto;background:#ffffffbf}
+.captionbar{justify-content:space-between;font-size:15px;padding:9px 12px;background:#e2eee6;gap:7px}
+.captionbar .phase{color:#135f50;background:#fff;flex:none;border-radius:7px;font-weight:630;padding:4px 8px;font-size:14px}
+.captionbar strong{flex:1}
+.captionbar .viewbtn{font-size:13px;padding:5px}
+.transport{padding:11px 14px 4px;gap:14px;background:#fff}
+.transport .playbtn{border-radius:50%;background:var(--pine);width:40px;height:40px;flex:none;color:white}
+.transport input[type=range]{border:0;background:none;box-shadow:none;appearance:auto;-webkit-appearance:auto;min-height:30px;height:32px;padding:0;accent-color:#146450;cursor:ew-resize;min-width:0;flex:1;touch-action:none}
+.rate{min-width:58px;background:#f0f5f2;font-variant-numeric:tabular-nums}
+.keys{font-size:13px;justify-content:space-between;background:#fff;padding:6px 15px 13px;color:var(--sub)}
+.muscle{padding:3px 3px 14px}
+.muscle>div{display:flex;align-items:center;gap:7px;font-size:14px;color:#97402a;font-weight:600}
+.muscle i{background:#f0623c;width:11px;height:11px;border-radius:50%}
+.muscle h3{margin-top:6px;font-size:22px}
+.muscle p{font-size:14px;margin-top:4px}
+.chapters{display:flex;flex-direction:column;gap:6px}
+.chapter{display:flex;align-items:start;width:100%;font-size:16px;font-weight:400;line-height:1.67;text-align:left;gap:12px;padding:11px 12px 11px 9px;color:#26463d;border-radius:12px;border-left:3px solid transparent}
+.chapter b{color:#195c4d;font-size:14px;padding-top:1px;flex:none}
+.chapter.now{background:#edf6eb;border-color:#39715a}
+.correction{margin:12px 0 8px;padding:12px 14px;background:#fbf4e9;border-radius:12px;color:#795228;font-size:14px}
+.correction p{color:#634723;margin-top:3px;font-size:15px}
+.coach-modal .safety{font-size:13px;line-height:1.6;margin:12px 3px 0}
+.demotail{justify-content:space-between;padding:17px 20px;gap:18px}
+.all-modal{width:min(1020px,95vw)}
+.mLib{padding:0 20px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 22px;align-items:start}
+.mLib h3{padding:11px 4px}
+.librarynote{padding:10px 22px;line-height:1.6;font-size:14px}
+.libmove{display:flex;width:100%;padding:9px 11px;gap:13px;text-align:left;font-size:16px;border-top:1px solid var(--line)}
+.libmove>span{flex:1;min-width:0}
+.libmove small{font-weight:400;margin-top:3px;display:block}
+.libmove svg{color:#367462;width:17px}
+.libfigure{height:79px;width:84px;background:#eef5f0;border-radius:11px}
+.syncbox{background:#f1f7ee;border-radius:12px;padding:12px}
+.syncbox p{color:var(--pine)}
+@media(min-width:891px) and (max-width:1110px){
+ .topin{gap:16px}.tabs{gap:15px;margin-left:7px}.actions{gap:11px}.demo-cover{width:175px;right:15%}
+}
+@media(max-width:890px){
+ .topin{gap:10px}.tabs{margin:0}.brand{font-size:17px;gap:7px}.logo{width:33px;height:33px}
+ .actions .long{display:none}
+ .tabs button svg{display:none}
+ .demo-cover{right:21%;width:163px}
+ .coach-body{gap:12px}.chapter{font-size:15px}.viewbtn{padding:6px 9px}
+ .hero:has(.demo-cover) .hero-tail{max-width:45%}
+}
+@media(max-width:750px){
+ .coach-body{display:block;padding:12px}
+ .coach-modal,.all-modal{width:100vw;max-width:100vw;max-height:100dvh;max-height:100svh;min-height:100dvh;min-height:100svh;border-radius:0;margin:0}
+ .form-side{padding:15px 3px 0}
+ .stage{height:clamp(250px,42dvh,448px)}
+ .coach-modal .modalhead,.all-modal .modalhead{padding:10px 14px}
+ .coach-modal .modalhead h2,.all-modal .modalhead h2{font-size:19px}
+ .demotail{padding:8px 15px calc(16px + env(safe-area-inset-bottom))}
+ .captionbar{font-size:14px;padding:6px 10px}
+ .mLib{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 15px 15px}
+ .chapter{font-size:16px}
+ .hero .kicker{gap:5px}
+ .tabs{gap:12px}
+ .viewbtn{padding:6px 8px}
+ .libfigure{height:74px}
+}
+@media(max-width:680px){
+ .tabs{margin-left:auto;gap:15px}
+ .tabs button{font-size:14px}
+ .topin .brand{font-size:16px;gap:6px}
+ .actions .btn{padding:6px}
+ .hero:has(.demo-cover){padding-bottom:22px}
+ .demo-cover{right:6px;top:46px;width:34%}
+ .demo-cover canvas{height:calc(100% - 9px);top:-3px}
+ .demo-cover span{font-size:12px;bottom:4px;padding:2px 6px}
+ .hero:has(.demo-cover) .hero-tail{max-width:65%;gap:9px}
+ .hero h1{margin-bottom:18px}
+ .exhead{padding:13px 12px;gap:5px}
+ .head-r{gap:4px}
+ .head-r .timerbtn{padding:5px 7px}
+ .head-r .timerbtn svg{display:none}
+ button.demobtn{font-size:14px;padding:5px 6px;gap:4px}
+ .demoWord{display:none}
+ .extoggle{gap:8px}
+ .extoggle small{font-size:12px}
+ .save{font-size:13px}
+ .header-sync{font-size:13px}
+ .extoggle strong{font-size:16px}
+ .extoggle .num{width:31px;height:34px;font-size:14px}
+ .inner{margin:0 13px 12px}
+ .mLib h3{font-size:17px}
+ .datefield input{min-width:132px}
+}
+@media(max-width:415px){
+ .head-r .square{width:18px}
+ .extoggle small{font-size:12px}
+ .tabs{gap:11px}
+ .actions .btn svg{display:none}
+ .chapters{gap:0}
+ .captionbar strong{line-height:1.38}
+ .hero h1{font-size:25px}
+ .hero h1 span{font-size:16px}
+ .extoggle .num{display:none}
+}
+@media(max-width:365px){
+ .topin{width:calc(100% - 20px);gap:7px}
+ .tabs{gap:9px}.topin .brand{font-size:15px}
+ .hero-tail .meter{display:none}
+ .hero h1 span{font-size:15px}.hero h1{gap:8px}
+ .head-r .square{display:none}
+ .head-r .timerbtn{font-size:12px;padding:4px}
+ .viewbar{gap:4px;padding-left:7px;padding-right:7px}
+ .viewbar .viewbtn{font-size:13px;padding:6px}
+ .extoggle strong{font-size:15px}
+ .captionbar .viewbtn{font-size:12px}
+}
+@media print{.demo-cover,.demobtn,.coach-modal,.all-modal{display:none!important}}
+
+</style>
+</head>
+<body>
+<header><div class="topin">
+<button type="button" class="brand" data-a="log" aria-label="返回训练日志"><span class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="#dcfa87"><path d="M2 8h6l9 18h-6zM11 8h6l4.7 9.4-3 6.1zM25.5 8H32l-8.2 16.4-3.1-6.2z"/></g></svg></span>训练日志</button>
+<nav class="tabs" id="nav" aria-label="主要功能"></nav>
+<div class="actions"><button type="button" class="save" id="savelabel" data-a="sync">本机保存</button><button class="btn" data-a="export" id="exportBtn">备份</button></div>
+</div></header>
+<div class="warning" id="warn" role="alert" hidden></div>
+<noscript><div class="warning">请先把这个 HTML 文件下载到本机，再用浏览器打开。若预览窗口不支持填写，请使用 Word 版逐组记录。</div></noscript>
+<div class="layout">
+<aside><div class="card" id="calendar"></div><div class="card help" id="guide"></div></aside>
+<main id="main"><div class="card pad"><h2>推拉腿 28 天训练日志</h2><p style="margin-top:10px">请将文件下载到本机后用浏览器打开。如果当前窗口仅能预览，无法填写，可以使用随附的 Word 表格。</p></div></main>
+</div>
+<dialog id="modal" aria-labelledby="mtitle"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="timerbox" hidden></div>
+<input type="file" accept=".json,application/json" id="fileinput" hidden>
+<script type="application/json" id="seed">{"schema":"ppl-setlog-cn-v1","day":2,"days":[{"date":"","complete":true,"mins":"","walk":"","sleep":"","note":"两天全身恢复训练后休息一天，开始推日。卧推发力时胸肌收紧，放下即消失，无痛或胸闷。泵感比去年弱。","ex":[{"name":"平板哑铃卧推","unit":"单手 kg","goal":"","rest":0,"hint":"热身后用每手 14 kg 做了三组，最后一组约剩 0–1 次余力。","rows":[{"type":"热身","w":"10","n":"12","r":"","m":"","ok":true},{"type":"正式","w":"14","n":"10","r":"","m":"","ok":true},{"type":"正式","w":"14","n":"10","r":"","m":"","ok":true},{"type":"正式","w":"14","n":"10","r":"0–1","m":"","ok":true}],"planned":3},{"name":"助力双杠臂屈伸","unit":"辅助读数","goal":"","rest":0,"hint":"原器械的辅助读数，重量单位未确认。","rows":[{"type":"正式","w":"70","n":"10","r":"","m":"","ok":true},{"type":"正式","w":"60","n":"10","r":"","m":"","ok":true},{"type":"正式","w":"60","n":"8","r":"","m":"","ok":true}],"planned":3},{"name":"上斜哑铃卧推","unit":"单手 kg","goal":"","rest":0,"hint":"开始上斜卧推前已经完成 6 组推举类动作。","rows":[{"type":"正式","w":"10","n":"11","r":"","m":"","ok":true},{"type":"正式","w":"10","n":"8","r":"","m":"","ok":true},{"type":"正式","w":"10","n":"7","r":"","m":"","ok":true}],"planned":3},{"name":"哑铃颈后臂屈伸","unit":"重量 kg","goal":"","rest":0,"hint":"跳过绳索版，改用哑铃。重量、组数和次数未记录，可点「加一组」补录。下轮改为绳索下压。","rows":[],"planned":0},{"name":"哑铃侧平举","unit":"单手 kg","goal":"","rest":0,"hint":"共 5 轮递减，合计 110 次。每轮先用 5 kg 做 12 次，约剩 1–2 次余力，接着用 3 kg 做 10 次。","rows":[{"type":"正式","w":"5","n":"12","r":"","m":"","ok":true},{"type":"递减","w":"3","n":"10","r":"","m":"","ok":true},{"type":"正式","w":"5","n":"12","r":"","m":"","ok":true},{"type":"递减","w":"3","n":"10","r":"","m":"","ok":true},{"type":"正式","w":"5","n":"12","r":"","m":"","ok":true},{"type":"递减","w":"3","n":"10","r":"","m":"","ok":true},{"type":"正式","w":"5","n":"12","r":"","m":"","ok":true},{"type":"递减","w":"3","n":"10","r":"","m":"","ok":true},{"type":"正式","w":"5","n":"12","r":"","m":"","ok":true},{"type":"递减","w":"3","n":"10","r":"","m":"","ok":true}],"planned":5}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"高位下拉","unit":"重量 kg","goal":"8–12","rest":"120","hint":"握距略宽于肩，手肘向肋骨下拉，横杆靠近上胸后缓慢放回。先轻重量试拉，肩肘无痛再做正式组，保留 2–3 次余力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿绳索划船","unit":"重量 kg","goal":"8–12","rest":"120","hint":"保持躯干稳定，肘向后带，把手拉向腹部，回程可控。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"绳索直臂下拉","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"面向高滑轮，肘部保持微屈，双臂沿弧线拉向大腿。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"反向蝴蝶机飞鸟","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"胸口贴垫，双臂向两侧打开，肩膀放松，避免耸肩。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"哑铃弯举","unit":"单手 kg","goal":"10–15","rest":"60–90","hint":"大臂靠近身体，握稳哑铃，避免摆动身体借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"腿举机蹬腿","unit":"重量 kg","goal":"8–10","rest":"120–180","hint":"脚掌踩稳，臀部贴垫。固定器械、座椅位置和动作幅度。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"哑铃罗马尼亚硬拉","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先徒手练屈髋。膝微屈，臀后移，哑铃贴腿，保持腰背稳定。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿腿弯举","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"膝关节对准器械转轴，大腿贴紧压垫，回程放慢。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"站姿提踵","unit":"重量 kg","goal":"12–20","rest":"60–90","hint":"扶稳器械，脚跟缓慢抬起，最高处停一下再放下。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"仰卧反向卷腹","unit":"负重 kg","goal":"8–12","rest":"60–90","hint":"屈膝抬腿，呼气时将骨盆轻轻卷起，缓慢落下，别甩腿。徒手记 0。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"哑铃侧平举","unit":"单手 kg","goal":"10–15","rest":"90","hint":"每手 3 kg 热身 10 次，正式组先试 5 kg。微屈肘，控制回落，留 1–2 次余力。本次目标为 12 次、10–12 次，暂停递减组。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿器械推肩","unit":"重量 kg","goal":"8–12","rest":"120","hint":"先轻重量试推。背部贴垫，避免后仰借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"平板哑铃卧推","unit":"单手 kg","goal":"8–12","rest":"120","hint":"每手先试 12 kg。先练肩后按当日余力选重。动作变形或余力不足就调轻。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"绳索下压","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"滑轮调高，大臂贴身，伸直手肘后缓慢还原。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"器械卷腹","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"呼气时让肋骨靠近骨盆，慢慢回到起点，双手别拉手柄。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"高位下拉","unit":"重量 kg","goal":"8–12","rest":"120","hint":"握距略宽于肩，手肘向肋骨下拉，横杆靠近上胸后缓慢放回。用同一台器械和相同握距，对比上次前两组。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿绳索划船","unit":"重量 kg","goal":"8–12","rest":"120","hint":"保持躯干稳定，肘向后带，把手拉向腹部，回程可控。用同一台器械和相同握距，对比上次前两组。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"绳索直臂下拉","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"面向高滑轮，肘部保持微屈，双臂沿弧线拉向大腿。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"反向蝴蝶机飞鸟","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"胸口贴垫，双臂向两侧打开，肩膀放松，避免耸肩。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"哑铃弯举","unit":"单手 kg","goal":"10–15","rest":"60–90","hint":"大臂靠近身体，握稳哑铃，避免摆动身体借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"腿举机蹬腿","unit":"重量 kg","goal":"8–10","rest":"120–180","hint":"脚掌踩稳，臀部贴垫。固定器械、座椅位置和动作幅度。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"哑铃罗马尼亚硬拉","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先徒手练屈髋。膝微屈，臀后移，哑铃贴腿，保持腰背稳定。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿腿弯举","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"膝关节对准器械转轴，大腿贴紧压垫，回程放慢。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"站姿提踵","unit":"重量 kg","goal":"12–20","rest":"60–90","hint":"扶稳器械，脚跟缓慢抬起，最高处停一下再放下。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"仰卧反向卷腹","unit":"负重 kg","goal":"8–12","rest":"60–90","hint":"屈膝抬腿，呼气时将骨盆轻轻卷起，缓慢落下，别甩腿。徒手记 0。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"哑铃侧平举","unit":"单手 kg","goal":"10–15","rest":"90","hint":"每手 3 kg 热身 10 次，正式组先试 5 kg。微屈肘，控制回落，留 1–2 次余力。做到 3 组各 15 次且仍有余力再小幅加重。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿器械推肩","unit":"重量 kg","goal":"8–12","rest":"120","hint":"先轻重量试推。背部贴垫，避免后仰借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"平板哑铃卧推","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先练肩后按当日余力选重。动作变形或余力不足就调轻。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"绳索下压","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"滑轮调高，大臂贴身，伸直手肘后缓慢还原。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"器械卷腹","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"呼气时让肋骨靠近骨盆，慢慢回到起点，双手别拉手柄。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"高位下拉","unit":"重量 kg","goal":"8–12","rest":"120","hint":"握距略宽于肩，手肘向肋骨下拉，横杆靠近上胸后缓慢放回。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿绳索划船","unit":"重量 kg","goal":"8–12","rest":"120","hint":"保持躯干稳定，肘向后带，把手拉向腹部，回程可控。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"绳索直臂下拉","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"面向高滑轮，肘部保持微屈，双臂沿弧线拉向大腿。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"反向蝴蝶机飞鸟","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"胸口贴垫，双臂向两侧打开，肩膀放松，避免耸肩。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"哑铃弯举","unit":"单手 kg","goal":"10–15","rest":"60–90","hint":"大臂靠近身体，握稳哑铃，避免摆动身体借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"腿举机蹬腿","unit":"重量 kg","goal":"8–10","rest":"120–180","hint":"脚掌踩稳，臀部贴垫。固定器械、座椅位置和动作幅度。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"哑铃罗马尼亚硬拉","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先徒手练屈髋。膝微屈，臀后移，哑铃贴腿，保持腰背稳定。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿腿弯举","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"膝关节对准器械转轴，大腿贴紧压垫，回程放慢。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"站姿提踵","unit":"重量 kg","goal":"12–20","rest":"60–90","hint":"扶稳器械，脚跟缓慢抬起，最高处停一下再放下。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"仰卧反向卷腹","unit":"负重 kg","goal":"8–12","rest":"60–90","hint":"屈膝抬腿，呼气时将骨盆轻轻卷起，缓慢落下，别甩腿。徒手记 0。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"哑铃侧平举","unit":"单手 kg","goal":"10–15","rest":"90","hint":"每手 3 kg 热身 10 次，正式组先试 5 kg。微屈肘，控制回落，留 1–2 次余力。做到 3 组各 15 次且仍有余力再小幅加重。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿器械推肩","unit":"重量 kg","goal":"8–12","rest":"120","hint":"先轻重量试推。背部贴垫，避免后仰借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"平板哑铃卧推","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先练肩后按当日余力选重。动作变形或余力不足就调轻。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"绳索下压","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"滑轮调高，大臂贴身，伸直手肘后缓慢还原。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"器械卷腹","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"呼气时让肋骨靠近骨盆，慢慢回到起点，双手别拉手柄。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"高位下拉","unit":"重量 kg","goal":"8–12","rest":"120","hint":"握距略宽于肩，手肘向肋骨下拉，横杆靠近上胸后缓慢放回。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿绳索划船","unit":"重量 kg","goal":"8–12","rest":"120","hint":"保持躯干稳定，肘向后带，把手拉向腹部，回程可控。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"绳索直臂下拉","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"面向高滑轮，肘部保持微屈，双臂沿弧线拉向大腿。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"反向蝴蝶机飞鸟","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"胸口贴垫，双臂向两侧打开，肩膀放松，避免耸肩。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"哑铃弯举","unit":"单手 kg","goal":"10–15","rest":"60–90","hint":"大臂靠近身体，握稳哑铃，避免摆动身体借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"腿举机蹬腿","unit":"重量 kg","goal":"8–10","rest":"120–180","hint":"脚掌踩稳，臀部贴垫。固定器械、座椅位置和动作幅度。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"哑铃罗马尼亚硬拉","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先徒手练屈髋。膝微屈，臀后移，哑铃贴腿，保持腰背稳定。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿腿弯举","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"膝关节对准器械转轴，大腿贴紧压垫，回程放慢。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"站姿提踵","unit":"重量 kg","goal":"12–20","rest":"60–90","hint":"扶稳器械，脚跟缓慢抬起，最高处停一下再放下。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"仰卧反向卷腹","unit":"负重 kg","goal":"8–12","rest":"60–90","hint":"屈膝抬腿，呼气时将骨盆轻轻卷起，缓慢落下，别甩腿。徒手记 0。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"哑铃侧平举","unit":"单手 kg","goal":"10–15","rest":"90","hint":"每手 3 kg 热身 10 次，正式组先试 5 kg。微屈肘，控制回落，留 1–2 次余力。做到 3 组各 15 次且仍有余力再小幅加重。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿器械推肩","unit":"重量 kg","goal":"8–12","rest":"120","hint":"先轻重量试推。背部贴垫，避免后仰借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"平板哑铃卧推","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先练肩后按当日余力选重。动作变形或余力不足就调轻。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"绳索下压","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"滑轮调高，大臂贴身，伸直手肘后缓慢还原。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"器械卷腹","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"呼气时让肋骨靠近骨盆，慢慢回到起点，双手别拉手柄。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"高位下拉","unit":"重量 kg","goal":"8–12","rest":"120","hint":"握距略宽于肩，手肘向肋骨下拉，横杆靠近上胸后缓慢放回。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿绳索划船","unit":"重量 kg","goal":"8–12","rest":"120","hint":"保持躯干稳定，肘向后带，把手拉向腹部，回程可控。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"绳索直臂下拉","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"面向高滑轮，肘部保持微屈，双臂沿弧线拉向大腿。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"反向蝴蝶机飞鸟","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"胸口贴垫，双臂向两侧打开，肩膀放松，避免耸肩。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"哑铃弯举","unit":"单手 kg","goal":"10–15","rest":"60–90","hint":"大臂靠近身体，握稳哑铃，避免摆动身体借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"腿举机蹬腿","unit":"重量 kg","goal":"8–10","rest":"120–180","hint":"脚掌踩稳，臀部贴垫。固定器械、座椅位置和动作幅度。若上次能稳定完成 3 组各 10 次且保留 2 次余力，可加一小档改做 6–8 次。否则仍做 8–10 次。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"哑铃罗马尼亚硬拉","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先徒手练屈髋。膝微屈，臀后移，哑铃贴腿，保持腰背稳定。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿腿弯举","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"膝关节对准器械转轴，大腿贴紧压垫，回程放慢。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"站姿提踵","unit":"重量 kg","goal":"12–20","rest":"60–90","hint":"扶稳器械，脚跟缓慢抬起，最高处停一下再放下。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"仰卧反向卷腹","unit":"负重 kg","goal":"8–12","rest":"60–90","hint":"屈膝抬腿，呼气时将骨盆轻轻卷起，缓慢落下，别甩腿。徒手记 0。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"哑铃侧平举","unit":"单手 kg","goal":"10–15","rest":"90","hint":"每手 3 kg 热身 10 次，正式组先试 5 kg。微屈肘，控制回落，留 1–2 次余力。做到 3 组各 15 次且仍有余力再小幅加重。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿器械推肩","unit":"重量 kg","goal":"8–12","rest":"120","hint":"先轻重量试推。背部贴垫，避免后仰借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"平板哑铃卧推","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先练肩后按当日余力选重。动作变形或余力不足就调轻。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"绳索下压","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"滑轮调高，大臂贴身，伸直手肘后缓慢还原。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"器械卷腹","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"呼气时让肋骨靠近骨盆，慢慢回到起点，双手别拉手柄。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"高位下拉","unit":"重量 kg","goal":"8–12","rest":"120","hint":"握距略宽于肩，手肘向肋骨下拉，横杆靠近上胸后缓慢放回。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿绳索划船","unit":"重量 kg","goal":"8–12","rest":"120","hint":"保持躯干稳定，肘向后带，把手拉向腹部，回程可控。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"绳索直臂下拉","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"面向高滑轮，肘部保持微屈，双臂沿弧线拉向大腿。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"反向蝴蝶机飞鸟","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"胸口贴垫，双臂向两侧打开，肩膀放松，避免耸肩。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"哑铃弯举","unit":"单手 kg","goal":"10–15","rest":"60–90","hint":"大臂靠近身体，握稳哑铃，避免摆动身体借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"腿举机蹬腿","unit":"重量 kg","goal":"8–10","rest":"120–180","hint":"脚掌踩稳，臀部贴垫。固定器械、座椅位置和动作幅度。若上次能稳定完成 3 组各 10 次且保留 2 次余力，可加一小档改做 6–8 次。否则仍做 8–10 次。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"哑铃罗马尼亚硬拉","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先徒手练屈髋。膝微屈，臀后移，哑铃贴腿，保持腰背稳定。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿腿弯举","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"膝关节对准器械转轴，大腿贴紧压垫，回程放慢。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"站姿提踵","unit":"重量 kg","goal":"12–20","rest":"60–90","hint":"扶稳器械，脚跟缓慢抬起，最高处停一下再放下。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"仰卧反向卷腹","unit":"负重 kg","goal":"8–12","rest":"60–90","hint":"屈膝抬腿，呼气时将骨盆轻轻卷起，缓慢落下，别甩腿。徒手记 0。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"哑铃侧平举","unit":"单手 kg","goal":"10–15","rest":"90","hint":"每手 3 kg 热身 10 次，正式组先试 5 kg。微屈肘，控制回落，留 1–2 次余力。做到 3 组各 15 次且仍有余力再小幅加重。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿器械推肩","unit":"重量 kg","goal":"8–12","rest":"120","hint":"先轻重量试推。背部贴垫，避免后仰借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"平板哑铃卧推","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先练肩后按当日余力选重。动作变形或余力不足就调轻。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"绳索下压","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"滑轮调高，大臂贴身，伸直手肘后缓慢还原。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1},{"name":"器械卷腹","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"呼气时让肋骨靠近骨盆，慢慢回到起点，双手别拉手柄。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"高位下拉","unit":"重量 kg","goal":"8–12","rest":"120","hint":"握距略宽于肩，手肘向肋骨下拉，横杆靠近上胸后缓慢放回。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"坐姿绳索划船","unit":"重量 kg","goal":"8–12","rest":"120","hint":"保持躯干稳定，肘向后带，把手拉向腹部，回程可控。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"绳索直臂下拉","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"面向高滑轮，肘部保持微屈，双臂沿弧线拉向大腿。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"反向蝴蝶机飞鸟","unit":"重量 kg","goal":"12–15","rest":"60–90","hint":"胸口贴垫，双臂向两侧打开，肩膀放松，避免耸肩。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"哑铃弯举","unit":"单手 kg","goal":"10–15","rest":"60–90","hint":"大臂靠近身体，握稳哑铃，避免摆动身体借力。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":1}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[{"name":"腿举机蹬腿","unit":"重量 kg","goal":"8–10","rest":"120–180","hint":"脚掌踩稳，臀部贴垫。固定器械、座椅位置和动作幅度。若上次能稳定完成 3 组各 10 次且保留 2 次余力，可加一小档改做 6–8 次。否则仍做 8–10 次。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":3},{"name":"哑铃罗马尼亚硬拉","unit":"单手 kg","goal":"8–12","rest":"120","hint":"先徒手练屈髋。膝微屈，臀后移，哑铃贴腿，保持腰背稳定。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"坐姿腿弯举","unit":"重量 kg","goal":"10–15","rest":"60–90","hint":"膝关节对准器械转轴，大腿贴紧压垫，回程放慢。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"站姿提踵","unit":"重量 kg","goal":"12–20","rest":"60–90","hint":"扶稳器械，脚跟缓慢抬起，最高处停一下再放下。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2},{"name":"仰卧反向卷腹","unit":"负重 kg","goal":"8–12","rest":"60–90","hint":"屈膝抬腿，呼气时将骨盆轻轻卷起，缓慢落下，别甩腿。徒手记 0。","rows":[{"type":"正式","w":"","n":"","r":"","m":"","ok":false},{"type":"正式","w":"","n":"","r":"","m":"","ok":false}],"planned":2}]},{"date":"","complete":false,"mins":"","walk":"","sleep":"","note":"","ex":[]}],"weeks":[{"kg":"","cm":"","notes":""},{"kg":"","cm":"","notes":""},{"kg":"","cm":"","notes":""},{"kg":"","cm":"","notes":""}]}</script>
+<script>
+
+"use strict";
+const $=id=>document.getElementById(id), q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const pad=i=>String(i).padStart(2,'0'), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bits={
+ pen:'M12 20h9M4 16 16.9 3.1a2.1 2.1 0 0 1 3 3L7 19l-4 1zM14.5 5.5l4 4',
+ chart:'M4 19v-5m7 5V9m7 10V4M2 6l5-3',
+ note:'M8 4H5a2 2 0 0 0-2 2v14h17v-7M13 4h-2M7 9h5M7 14h3m2 0 8-8-2-2-8 8-1 3z',
+ down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',left:'m15 6-6 6 6 6',plus:'M5 12h14M12 5v14',x:'m6 6 12 12m0-12L6 18',done:'m4 12 5 5L20 6',download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',upload:'M12 15V3M7 8l5-5 5 5M4 16v4h16v-4',
+ timer:'M20.5 14a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M12 14V9m-2-7h4m4.5 5.5 2-2',
+ cal:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M3 10h18M8 3v4m8-4v4m-8 7h1m3 0h1m3 0h1m-9 4h1m3 0h1',
+ copy:'M9 8h11v13H9zM5 16H3V3h11v2',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 5v6m4-6v6',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.5',
+ book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5Q16 3 12 6v15',
+ backup:'M7 18H4a3 3 0 0 1-1-5.7 6 6 0 0 1 9.4-6.6 5.4 5.4 0 0 1 8 6.5 3 3 0 0 1-.4 5.8h-3M12 12v10m-3-7 3-3 3 3',
+ save:'M4 4h13l3 3v13H4zM8 4v6h8V4m-8 16v-6h8v6',
+ table:'M3 4h18v16H3zM3 9h18M3 14h18M10 9v11',
+ share:'M12 4v11m-4-7 4-4 4 4M6 11H4v10h16V11h-2',
+ back:'m7 5-4 4 4 4M4 9h11a5 5 0 1 1 0 10H9'
+};
+const icon=k=>`<svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="${bits[k]}"/></svg>`;
+function btn(a,txt,cl='btn',attr=''){return `<button type="button" class="${cl}" data-a="${a}" ${attr}>${txt}</button>`}
+const square=(a,k,txt,attrs='')=>btn(a,icon(k),'square',`title="${txt}" aria-label="${txt}" ${attrs}`),blank=s=>!String(s??'').trim();
+const seed=JSON.parse($('seed').textContent);
+const cloud=typeof location!=='undefined'&&/^(https?:)$/.test(location.protocol)&&document.documentElement.dataset.edition==='private'&&!seed.snapshot;
+let localBefore=false;
+const hostkey=cloud?'training:3d:cloud:v1':`setlog:cn28:v1:${seed.snapshot||'main'}`;
+const origHTML='<!doctype html>\n'+document.documentElement.outerHTML;
+const tp=['正式','热身','递减'], rirs=['','0','0–1','1','1–2','2','2–3','3','4','5+'],units=['重量 kg','单手 kg','辅助读数','负重 kg','重量 lb','单手 lb','器械档位'];
+const today=()=>{let x=new Date();return [x.getFullYear(),pad(x.getMonth()+1),pad(x.getDate())].join('-')};
+const names=['推日','拉日','腿日','休息日'], focus=['肩部优先','背部优先','力量与腹肌','放松与恢复'];
+const type=d=>(d-1)%4, round=d=>Math.ceil(d/4);
+const day=()=>state.days[state.day-1], ex=i=>day().ex[i], has=r=>r.ok||r.n!==''||r.w!==''||r.r!==''||r.m!=='',hasday=d=>!!(d.date||d.mins||d.sleep||d.walk||d.note||d.ex.some(x=>x.rows.some(has)));
+const work=x=>x.rows.filter(r=>r.type==='正式'),done=x=>work(x).filter(r=>r.ok).length;
+function stats(d){let count=d.ex.reduce((v,x)=>v+work(x).length,0),hit=d.ex.reduce((v,x)=>v+done(x),0);return{count,hit}}
+function valid(s){
+ const str=(a,l=6000)=>typeof a==='string'&&a.length<=l, num=(a,n=10000,int=false)=>str(a,32)&&(a===''||(/^\d+(?:\.\d+)?$/.test(a)&&Number(a)<=n&&(!int||Number.isInteger(+a))));
+ const set=r=>tp.includes(r.type)&&num(r.w,99999)&&num(r.n,9999,true)&&rirs.includes(r.r)&&str(r.m,2000)&&typeof r.ok==='boolean';
+ const mov=x=>str(x.name,80)&&!!x.name&&units.includes(x.unit)&&str(x.goal,60)&&/^[\d–-]{0,12}$/.test(x.rest)&&str(x.hint,1000)&&Array.isArray(x.rows)&&x.rows.length<=100&&x.rows.every(set);
+ try{return s.schema===seed.schema&&Number.isInteger(s.day)&&s.day>=1&&s.day<=28&&Array.isArray(s.days)&&s.days.length===28&&s.days.every((d,i)=>typeof d.complete==='boolean'&&str(d.date,10)&&(!d.date||/^\d{4}-\d{2}-\d{2}$/.test(d.date))&&num(d.mins,1440)&&num(d.walk,1440)&&num(d.sleep,24)&&str(d.note)&&Array.isArray(d.ex)&&d.ex.length<=40&&d.ex.every(mov)&&(i%4!==3||!d.ex.length))&&s.weeks.length===4&&s.weeks.every(w=>num(w.kg,999)&&num(w.cm,999)&&str(w.notes,2000))}catch(_){return false}
+}
+let state=structuredCloneSafe(seed), review=false, selectedMove='高位下拉', opened=new Set([0]), blocked=false, dirty=false, saved='',toastTimer, activeBackup=null, priorImport=null;
+function structuredCloneSafe(x){return JSON.parse(JSON.stringify(x))}
+function warn(t){$('warn').hidden=false;$('warn').textContent=t;setStatus('未保存')}
+function setStatus(t){for(let el of qa('.save')){el.textContent=t;el.style.color=blocked?'#9e411d':''}}
+try{
+ let raw=localStorage.getItem(hostkey);
+ if(raw){localBefore=true;let ans=JSON.parse(raw);if(!valid(ans))throw Error('invalid');state=ans;saved=raw}
+ else{localStorage.setItem(hostkey,JSON.stringify(state));saved=localStorage.getItem(hostkey);if(!saved)throw Error('no storage')}
+}catch(e){blocked=true;warn('当前窗口无法安全保存到本机。请在关闭前点「备份」，下载带记录的 HTML 副本。')}
+function save(){
+ dirty=true;
+ if(blocked){setStatus('未保存');return}
+ try{
+   let here=localStorage.getItem(hostkey);
+   if(here&&saved&&here!==saved){blocked=true;warn('另一个窗口更新了日志。本页已暂停自动保存，请先备份本页，再刷新。');return}
+   let now=JSON.stringify(state);localStorage.setItem(hostkey,now);saved=now;if(!cloud)setStatus('已保存到本机');dirty=false;autoQueue()
+ }catch(_){blocked=true;warn('自动保存失败。关闭前请从「备份」下载带记录的 HTML 副本。')}
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+function toast(t){clearTimeout(toastTimer);$('toast').textContent=t;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2450)}
+function modal(title,s){let m=$('modal');m.innerHTML=`<div class="modalhead"><h2 id="mtitle">${esc(title)}</h2>${square('close','x','关闭')}</div>`+s;if(!m.open)m.showModal();m.scrollTop=0}
+function closeModal(){if($('modal').open)$('modal').close()}
+function confirmBox(title,txt,what,label,attr=''){modal(title,`<p>${esc(txt)}</p><div class="line confirm">${btn('close','取消')}${btn(what,label,'btn solid',attr)}</div>`)}
+function options(a,v,n,render=s=>s){return a.map(k=>`<option value="${esc(k)}"${v===k?' selected':''}>${esc(render(k)||n)}</option>`).join('')}
+function cal(){
+ let c=state.days.filter(r=>r.complete).length;
+ return `<div class="cal-top"><div class="line spread"><h2 class="calhead">28 天计划</h2><span class="mini-stat">${c}<span> / 28</span></span></div>
+ <progress max="28" value="${c}" aria-label="计划打卡天数"></progress>
+ <div class="line spread"><small>练三休一</small><small>共 7 轮</small></div>
+ <div class="cal-grid">${['推','拉','腿','休息'].map(v=>`<div class="weekday">${v}</div>`).join('')}
+ ${state.days.map((d,i)=>btn('day',pad(i+1)+(d.complete?icon('done'):''),`${type(i+1)===3?'rest ':''}${!review&&state.day===i+1?'current ':''}${d.complete?'finished':hasday(d)?'partial':''}`,`data-d="${i+1}" aria-label="第 ${i+1} 天 ${names[i%4]}${d.complete?' 已打卡':''}"`)).join('')}</div>
+ <div class="legend"><span><i class="key"></i>当前</span><span><i class="key fin"></i>已打卡</span><span><i class="key part"></i>已记录</span></div></div>
+ <div class="cal-bottom">${btn('resume',icon('right')+'前往下个未打卡日','',c===28?'disabled':'')}</div>`
+}
+function aside(){
+ $('calendar').innerHTML=cal();
+ $('guide').innerHTML=`<div class="line">${icon("book")}<h3>记录提示</h3></div><p>每做完一组，填好重量和次数后点<strong> ✓ </strong>。余力和感受可选填。<br>哑铃记单手重量，徒手记 0。</p>${btn('rules','查看训练安排 '+icon('right'),'bare')}`
+}
+function refresh(){
+ if(!review&&type(state.day)!==3){
+ let st=stats(day());$('nset').textContent=st.hit+' / '+st.count;
+ $('meter').innerHTML=Array.from({length:Math.min(24,st.count)},(_,i)=>`<i class="${i<Math.round(st.hit/st.count*Math.min(24,st.count))?'on':''}"></i>`).join('');
+ day().ex.forEach((x,i)=>{let a=$('ec'+i);if(a){a.textContent=summary(x);$('en'+i).classList.toggle('hit',done(x)>0&&done(x)===work(x).length)}})
+ }
+ $('calendar').innerHTML=cal();
+}
+function summary(x){
+ let cnt=work(x).length;
+ if(!cnt&&x.rows.length===0)return '暂无组次记录';
+ return (x.goal?`${cnt} 组 × ${x.goal} 次`:`${cnt} 组`)+(cnt?`　已完成 ${done(x)}/${cnt}`:'')+(x.rows.some(r=>r.type==='递减')?`　${x.rows.filter(r=>r.type==='递减').length} 段递减`:'')
+}
+function art(){
+ let paths='';
+ for(let i=0;i<25;i++){
+  let z=i*5.6;
+  paths+=`<path d="M ${-55+z} -12 L ${135+z*.49} ${183-z*.91} Q ${151+z*.49} ${199-z*.91} ${167+z*.49} ${183-z*.91} L ${389-z*.12} -15" fill="none" stroke="#d6fc84" stroke-width="${i%6===0?1.7:1.1}" opacity="${.18+i*.023}"/>`
+ }
+ return `<svg class="hero-art" aria-hidden="true" viewBox="0 0 340 180" preserveAspectRatio="xMidYMid slice">${paths}</svg>`
+}
+function hero(){
+ let n=state.day,d=day(),t=type(n);
+ return `<section class="hero">${art()}${coverButton(byName[d.ex.find(x=>Object.hasOwn(byName,x.name))?.name])}<div class="daycontrols"><div class="kicker"><span class="stamp">DAY ${pad(n)}</span><span class="slash">/</span> 第 ${round(n)} 轮${d.complete?`<span class="stampdone">${icon('done')}已打卡</span>`:''}</div>
+ <div class="line">${btn('calendar',icon('cal')+'<span class="caltext">日历</span>','btn slim mobile','aria-label="训练日历"')}${square('day','left','前一天',`data-d="${n-1}" ${n===1?'disabled':''}`)}${square('day','right','后一天',`data-d="${n+1}" ${n===28?'disabled':''}`)}</div></div>
+ <h1>${names[t]} <span>${n===1?'首日实训':focus[t]}</span></h1>
+ <div class="hero-tail">${t===3?'练三休一，记录今天的活动和恢复感受。':`<span>${d.ex.length} 个动作</span><span>正式组 <strong id="nset"></strong></span><div id="meter" class="meter" aria-hidden="true"></div>`}</div></section>`
+}
+function toolbar(){
+ return `<div class="toolbar"><label class="datefield"><span>日期</span><input type="date" data-field="date" aria-label="记录日期" value="${esc(day().date)}"></label>
+ <div class="ops">${btn('rules',icon('book')+'<span class="wide">记录说明</span><span class="mobile">说明</span>','btn slim','aria-label="记录说明"')}${btn('share',icon('share')+'<span class="shareword">本日</span>摘要','btn slim','aria-label="本日摘要"')}</div></div>`
+}
+function previous(x){
+ for(let i=state.day-2;i>=0;i--){
+ let found=state.days[i].ex.find(z=>z.name===x.name&&z.unit===x.unit&&work(z).some(r=>r.ok&&r.w!==''&&r.n!==''));if(found)return {n:i+1,rows:work(found).filter(r=>r.ok&&r.w!==''&&r.n!=='')};
+ }return null
+}
+function previousTag(x,i){
+ let last=previous(x);if(!last)return '';
+ return `<div class="prev"><b>上次 第 ${pad(last.n)} 天</b><span>${last.rows.map(r=>`${esc(r.w)} × ${esc(r.n)}`).join('，')}</span>${btn('use-prev','沿用上次重量','',`data-i="${i}" title="只填空白的正式组重量"`)}</div>`
+}
+function setHTML(x,i,r,j){
+ let k=x.rows.slice(0,j+1).filter(a=>a.type===r.type).length;
+ let label=`${esc(x.name)}第 ${k} ${r.type}组`;
+ return `<div class="setgrid set ${r.ok?'done':''}" data-i="${i}" data-j="${j}">
+ <select class="kind ${r.type==='正式'?'':'alt'}" aria-label="${label}组别" data-prop="type">${options(tp,r.type,'',v=>v===r.type?(v==='正式'?`第${k}组`:v+k):v)}</select>
+ <input type="number" data-prop="w" min="0" max="99999" step="any" placeholder="${x.unit==='负重 kg'?'0':'—'}" aria-label="${label}${esc(x.unit)}" value="${esc(r.w)}" inputmode="decimal" enterkeyhint="next">
+ <input type="number" data-prop="n" min="1" max="9999" step="1" placeholder="—" aria-label="${label}次数" value="${esc(r.n)}" inputmode="numeric" enterkeyhint="next">
+ <select aria-label="${label}剩余次数" data-prop="r">${options(rirs,r.r,'—')}</select>
+ <textarea class="feel" rows="1" data-prop="m" aria-label="${label}感受" maxlength="2000" placeholder="感受，如最后两次有点借力">${esc(r.m)}</textarea>
+ ${btn('tick',icon('done'),'tick',`aria-label="${label}完成" aria-pressed="${r.ok}"`)}</div>`
+}
+function exHTML(x,i){
+ let is=opened.has(i);
+ return `<section class="exercise card${is?' open':''}" id="ex${i}" data-i="${i}">
+ <div class="exhead">${btn('toggle',`<span class="num" id="en${i}">${pad(i+1)}</span><span><strong>${esc(x.name)}</strong><small id="ec${i}">${esc(summary(x))}</small></span>`,'extoggle',`aria-expanded="${is}" aria-controls="inner${i}"`)}
+ <div class="head-r">${Object.hasOwn(byName,x.name)?demoLink(byName[x.name]):""}${+x.rest===0?'':btn('timer',icon('timer')+esc(x.rest)+' 秒','timerbtn',`aria-label="${esc(x.name)} 休息计时 ${esc(x.rest)} 秒"`)}
+ ${square('toggle','down','展开或收起 '+esc(x.name),`aria-expanded="${is}" aria-controls="inner${i}"`)}</div></div>
+ <div class="inner" id="inner${i}">
+ ${x.hint?`<p class="hint">${esc(x.hint)}</p>`:''}${previousTag(x,i)}
+ ${!x.rows.length?'':`<div class="setgrid labels"><span>组别</span><span>${esc(x.unit)}</span><span>次数</span>${btn('rir','余力'+icon('info'),'','aria-label="余力说明"')}<span class="left">感受 / 备注</span><span>完成</span></div>`}
+ ${x.rows.map((r,j)=>setHTML(x,i,r,j)).join('')}
+ <div class="setadd">${btn('addrow',icon('plus')+'加一组','',`data-t="正式"`)}${btn('addrow',icon('plus')+'热身','',`data-t="热身"`)}
+ ${work(x).length>1?btn('repeat',icon('copy')+'沿用上组重量','','title="填入下一组的空白重量"'):''}
+ ${btn('edit',icon('pen')+'编辑','del',`aria-label="编辑${esc(x.name)}或删组"`)}</div></div></section>`
+}
+function field(key,title,placeholder,max,step='any'){
+ return `<label class="form-field">${title}<input type="number" data-field="${key}" min="0" max="${max}" step="${step}" inputmode="${step==='1'?'numeric':'decimal'}" placeholder="${placeholder}" value="${esc(day()[key])}"></label>`
+}
+function footerDay(){
+ let d=day(),rest=type(state.day)===3;
+ return `<section class="card pad daynote"><div class="card-title"><h2>${rest?'恢复记录':'练后小记'}</h2><small>选填</small></div>
+ <div class="notefields">${rest?field('sleep','昨晚睡眠（小时）','如 7.5',24):field('mins','训练时长（分钟）','如 75',1440,'1')}${field('walk',rest?'散步（分钟）':'有氧（分钟）','如 15',1440,'1')}</div>
+ <label class="form-field">${rest?'身体感受':'整体感受和下次调整'}<textarea data-field="note" maxlength="6000" placeholder="${rest?'酸痛是否缓解，明天准备练什么？':'今天哪个动作最顺？下次要调整重量、握距还是座椅？'}">${esc(d.note)}</textarea></label>
+ <div class="finish">${d.complete?btn('undo-day','取消打卡','btn subtle')+(state.day<28?btn('day','前往第 '+pad(state.day+1)+' 天'+icon('right'),'btn solid',`data-d="${state.day+1}"`):btn('review','回顾 28 天','btn solid')):btn('finish',icon('done')+(rest?'完成休息日':'完成本日训练'),'btn solid')}</div></section>
+ <p class="notice">${cloud?'私人日志会自动同步。换设备前请确认状态为「已同步」。':'离线副本仅在本机保存，换设备前请先备份。'}</p>`
+}
+function training(){
+ let d=day();
+ return hero()+`<div class="mobile-save"><button class="save" data-a="sync" type="button">${blocked?'未保存':'已保存到本机'}</button>${btn('calendar',icon('cal')+'28 天计划','')}</div>`+toolbar()+
+ (type(state.day)!==3?`<div class="exlist">${d.ex.map(exHTML).join('')}${btn('extra',icon('plus')+'添加动作','addex')}</div>`:`<div class="card pad restcopy"><div><h2>休息日安排</h2><p>可以散步 20–30 分钟。若酸痛仍影响动作，可以多休一天，按训练卡的顺序继续。</p></div><div><h3>饮食与恢复</h3><p>按原计划每天约 110 克蛋白质，早餐 25 克、午餐 30 克、加餐 20 克、晚餐 35 克。照常吃主食。</p></div><div><h3>本周变化</h3><p>每周在同一位置测量腰围，记录晨起体重的周平均值。</p>${btn('review','填写每周记录 '+icon('right'),'bare')}</div></div>`)+footerDay()
+}
+
+
+const tracked=['高位下拉','哑铃侧平举','腿举机蹬腿'];
+function weekly(week,idx){
+ let rows=state.days.slice(idx*7,idx*7+7).reverse();
+ let reads=tracked.map((m,i)=>{
+ let w=rows.map(d=>d.ex.find(x=>x.name===m&&x.unit===['重量 kg','单手 kg','重量 kg'][i]&&work(x)[0]?.ok)).find(Boolean);
+ let r=w&&work(w)[0];
+ return `<span><span class="wl">${['高位下拉','侧平举','腿举'][i]}</span>${r?`${esc(r.w||'—')} × ${esc(r.n||'—')}`:'—'}</span>`
+ }).join('');
+ return `<div class="week" data-week="${idx}"><div class="weekrow"><b>第 ${idx+1} 周</b>${['kg','cm'].map((p,i)=>`<label class="form-field"><span>${i?'腰围 cm':'均重 kg'}</span><input aria-label="第${idx+1}周${i?'腰围':'体重'}" type="number" min="0" max="999" step="any" inputmode="decimal" data-wk="${p}" value="${esc(week[p])}" placeholder="—"></label>`).join('')}${reads}</div>
+ <input class="wnotes" placeholder="本周变化或下周目标" aria-label="第${idx+1}周记录" data-wk="notes" value="${esc(week.notes)}" maxlength="2000"></div>`
+}
+function historyHTML(){
+ let h='';
+ state.days.forEach((d,j)=>d.ex.filter(x=>x.name===selectedMove).forEach(x=>{
+ let list=x.rows.filter(has);if(!list.length)return;
+ h=`<div class="history"><div class="line spread"><h3>第 ${pad(j+1)} 天　${esc(d.date)}</h3>${btn('day','查看记录'+icon('right'),'bare',`data-d="${j+1}"`)}</div>
+ ${list.map(r=>`<div class="rd"><span>${r.ok?r.type:'待勾选'}</span><b>${esc(r.w||'—')} ${esc(x.unit.replace('重量 ','').replace('负重 ',''))} × ${esc(r.n||'—')}</b><span class="small">${r.r?'余力 '+r.r+' 次':'余力 —'}</span><span class="historynote">${esc(r.m)}</span></div>`).join('')}</div>`+h
+ }));
+ return h||'<div class="empty">这个动作还没有记录。选取其他动作，或先去训练页填写一组。</div>'
+}
+function reviewHTML(){
+ let days=state.days,t=days.filter((d,i)=>d.complete&&i%4!==3).length,sets=days.reduce((a,d)=>a+stats(d).hit,0), rests=days.filter((d,i)=>d.complete&&i%4===3).length;
+ let movements=[...new Set([...tracked,...days.flatMap(d=>d.ex.map(x=>x.name))])];
+ if(!movements.includes(selectedMove))selectedMove=movements[0];
+ return `<div class="reviewbar"><h1>训练回顾</h1>${btn('log','返回第 '+pad(state.day)+' 天'+icon('right'),'btn slim')}</div>
+ <div class="statline"><div><b>${t} / 21</b>训练日打卡</div><div><b>${sets}</b>已完成正式组</div><div><b>${rests} / 7</b>休息日打卡</div></div>
+ <section class="card pad recard"><div class="reviewbar"><h2>动作记录</h2><select id="moveSelect" aria-label="选择回顾动作">${options(movements,selectedMove,'')}</select></div><div id="hist">${historyHTML()}</div></section>
+ <section class="card pad recard"><div class="card-title"><h2>每周变化</h2><small>每 7 个计划日一周</small></div><p class="small" style="margin-top:9px">填写晨起体重的周平均值和腰围。三项力量取本周最近一次勾选完成的首个正式组，按 kg × 次显示。侧平举记单手重量。</p>
+ <div class="weekrow head"><span>周次</span><span>均重 kg</span><span>腰围 cm</span><span>高位下拉</span><span>侧平举</span><span>腿举</span></div>
+ ${state.weeks.map(weekly).join('')}</section>
+ <div class="card pad"><h2>对比方法</h2><p class="hint" style="margin:10px 0 0">同一动作尽量用同一器械、座椅位置和动作幅度，在余力相近时比较重量和次数。每两周在相同光线和站姿下拍一张正面照、一张背面照，结合腰围变化回顾。照片由你自行保管。</p></div>`
+}
+function sizeNote(t){if(t.offsetParent){t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,innerWidth>680?43:40)+'px'}}
+function render(top=false){
+ $('nav').innerHTML=btn('log',icon('pen')+'<span><span class="long">逐组</span>记录</span>',review?'':'active',`aria-pressed="${!review}"`)+btn('review',icon('chart')+'<span><span class="long">训练</span>回顾</span>',review?'active':'',`aria-pressed="${review}"`);
+ $('nav').innerHTML+=btn("library",demoIcon+"动作库","","aria-label=\"3D 动作库\"");
+ $('exportBtn').innerHTML=icon('download')+'<span>备份<span class="long">与导出</span></span>';
+ $('main').innerHTML=review?reviewHTML():training();
+ aside();refresh();qa('.feel').forEach(sizeNote);setCover();refreshSync();
+ if(top)window.scrollTo(0,0)
+}
+function updateEx(i){
+ let old=$('ex'+i);old.outerHTML=exHTML(ex(i),i);refresh();qa('.feel',$('ex'+i)).forEach(sizeNote)
+}
+function go(n){
+ if(n<1||n>28)return;
+ closeModal();review=false;state.day=n;
+ let i=day().ex.findIndex(x=>work(x).some(r=>!r.ok));
+ opened=new Set([i===-1?0:i]);save();render(true)
+}
+function showRules(){
+ modal('训练与记录说明',`<div class="readme">
+ <div><h3>查看 3D 动作</h3><p>点每个动作右侧的「3D」或顶部「动作库」。拖动人物旋转，拖动进度条逐帧检查。橙色标出主要发力区域，绿色虚线提示关节或手柄的轨迹。示范仅用于对照动作，不能测量个人肌肉激活程度。</p></div><div><h3>每组如何记录</h3><p>填重量和次数，再点右侧的勾。单手重量用于哑铃，徒手可填 0。点组别可切换为热身、正式或递减。只有勾选的正式组计入进度。每组的余力和感受都可以稍后补填。</p></div>
+ <div><h3>余力和休息</h3><p>余力指放下器械前还能标准做几次。大部分动作留 2–3 次，侧平举留 1–2 次。点动作右侧的秒数启动休息计时，区间默认取上限，可手动调整。</p></div>
+ <div><h3>练三天，休一天</h3><p>每天先快走 5 分钟，首个动作轻重量热身 1–2 组。第 2 天起，前两轮每次 7 个正式组，第 3–4 轮 10 组，第 5–7 轮 11 组。每轮依次为推、拉、腿、休息。推、拉后可快走 10–15 分钟。</p></div>
+ <div><h3>何时加量</h3><p>恢复良好、动作稳定再加组。所有组都能稳定做到次数上限并有余力，再加最小一档。加组当天保持原重量。出现关节痛或刺痛就停下该动作。</p></div>
+ <div><h3>自动保存与备份</h3><p>${cloud?'填写后先在本机保存，联网后自动同步到同一账号。':'输入后即时在当前浏览器保存。'}日期可自行选择。训练后到页底打卡。点「备份」可下载含记录的独立 HTML、导出表格或通过 JSON 备份在其他设备恢复。</p></div>
+ <div><h3>动作参考</h3><p>动作要点参考 <a href="https://www.acefitness.org/resources/everyone/exercise-library/" target="_blank" rel="noopener noreferrer">ACE 动作库</a> 与 <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/strength-training/art-20046031" target="_blank" rel="noopener noreferrer">Mayo Clinic 力量训练演示</a>。本日志的模型和动画为独立绘制。</p></div></div>`)
+}
+function download(name,body,mime){
+ let url=URL.createObjectURL(new Blob([body],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function snapshot(){
+ const data={...state,snapshot:Date.now().toString(36)+Math.random().toString(36).slice(2,7)};
+ const json=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+ const start=origHTML.indexOf($('seed').textContent);
+ if(start<0){toast('无法生成副本，请使用 JSON 备份');return}
+ const content=origHTML.slice(0,start)+json+origHTML.slice(start+$('seed').textContent.length);
+ download('推拉腿日志_含记录_'+today()+'_'+clock()+'.html',content.replace('data-edition="private"','data-edition="offline"'),'text/html;charset=utf-8')
+}
+function csvData(){
+ let a=[['计划日','轮次','类型','日期','打卡','动作','组别','该类序号','重量或读数','单位','次数','余力（次）','感受','单组完成','训练分钟','有氧或散步分钟','睡眠小时','本日小记','周次','周均重 kg','腰围 cm','每周备注']];
+ state.days.forEach((d,i)=>{
+ const base=[i+1,round(i+1),names[i%4],d.date,d.complete?'是':'否'];
+ if(hasday(d)||d.complete)a.push([...base,'当日汇总','','','','','','','','',d.mins,d.walk,d.sleep,d.note,'','','','']);
+ d.ex.forEach(x=>{
+   if(!x.rows.length&&x.hint)a.push([...base,x.name,'未记组次','','',x.unit,'','',x.hint,'','','','','','','','','']);
+   x.rows.forEach((r,j)=>{
+    if(!has(r))return;
+    let no=x.rows.slice(0,j+1).filter(z=>z.type===r.type).length;
+    a.push([...base,x.name,r.type,no,r.w,x.unit,r.n,r.r,r.m,r.ok?'是':'否','','','','','','','',''])
+   })
+ })
+ });
+ state.weeks.forEach((w,i)=>{if(w.kg||w.cm||w.notes)a.push([...Array(18).fill(''),i+1,w.kg,w.cm,w.notes])});
+ return '\ufeff'+a.map(r=>r.map(z=>{let s=String(z);if(/^\s*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n')
+}
+function shareText(){
+ let d=day();let s=[`第 ${state.day} 天 ${names[type(state.day)]}　${d.date} ${d.complete?'已打卡':''}`.trim()];
+ for(let x of d.ex){
+ let rows=x.rows.filter(has);
+ if(rows.length){s.push('\n'+x.name+'（'+x.unit+'）');
+ rows.forEach(r=>s.push((r.ok?'✓ ':'待确认 ')+r.type+(x.rows.slice(0,x.rows.indexOf(r)+1).filter(v=>v.type===r.type).length)+'　'+(r.w||'—')+' × '+(r.n||'—')+' 次'+(r.r?'　余力 '+r.r+' 次':'')+(r.m?'　'+r.m:'')))}
+ else if(!x.rows.length&&x.hint)s.push('\n'+x.name+'　'+x.hint)
+ }
+ if(d.mins)s.push('\n训练 '+d.mins+' 分钟');if(d.walk)s.push('活动 '+d.walk+' 分钟');if(d.sleep)s.push('睡眠 '+d.sleep+' 小时');if(d.note)s.push('\n'+d.note);
+ return s.join('\n')
+}
+function showData(){
+ const opt=(a,k,s,t)=>btn(a,icon(k)+`<span>${s}<small>${t}</small></span>`,'action');
+ modal('备份与导出',`<div class="stack"><p>${cloud?'私人网址会同步记录。下载的 HTML 副本只供离线使用。可用 JSON 导入旧日志。':'这是独立的离线副本。更换设备或清理浏览器前，请先下载备份。'}备份中包含你的记录，请妥善保存。</p>
+ ${opt('snapshot','save','下载带记录的 HTML','推荐。打开新副本就能继续填写，离线文件独立保存。')}
+ ${opt('csv','table','导出逐组表格 CSV','用 Excel 查看已填组次、感受、每日小记和周数据。')}
+ ${opt('backup','download','备份全部数据 JSON','保留完整的 28 天安排、打卡和记录。')}
+ ${opt('restore','upload','从 JSON 恢复','选择备份文件，确认后替换当前日志。')}
+ ${priorImport?opt('revert','back','撤销上一次恢复','找回本次打开时导入前的数据。'):''}
+ ${cloud?opt('sync','backup','查看同步状态','查看是否已写入云端或立即同步。'):''}<p>用同一浏览器打开原文件可继续记录。无痕模式、部分手机预览或浏览器设置可能限制保存。下载后请确认文件可以重新打开。</p></div>`)
+}
+const clock=()=>[new Date().getHours(),new Date().getMinutes(),new Date().getSeconds()].map(pad).join('');
+$('fileinput').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+ if(f.size>24*1024*1024)throw Error();
+ let loaded=JSON.parse(await f.text());if(!valid(loaded))throw Error();
+ activeBackup=loaded;
+ confirmBox('恢复备份',`此备份含 ${loaded.days.filter(x=>x.complete).length} 个打卡日、${loaded.days.reduce((s,d)=>s+stats(d).hit,0)} 个已完成正式组。继续会覆盖当前日志${cloud?'并同步至另一台设备':''}，建议先备份本机记录。`,'confirmRestore','确认替换')
+ }catch(_){activeBackup=null;modal('无法读取备份','<p>请选择本日志导出的完整 JSON 备份。现有记录未改变。</p>')}
+});
+let timer=null,tickId;
+const secondsLeft=()=>timer.paused?timer.left:Math.max(0,Math.ceil((timer.end-Date.now())/1000));
+function drawTimer(){
+ if(!timer){$('timerbox').hidden=true;clearInterval(tickId);return}
+ let seconds=secondsLeft(),out=$('timerbox');out.hidden=false;
+ if(!seconds){clearInterval(tickId);out.innerHTML=`<span role="status">休息结束</span>${btn('stop','知道了','')}`;return}
+ let t=pad(Math.floor(seconds/60))+':'+pad(seconds%60);
+ if($('remaining')&&out.dataset.mode===(timer.paused?'p':'r')){$('remaining').textContent=t;return}
+ out.dataset.mode=timer.paused?'p':'r';
+ out.innerHTML=`<span class="tt">组间休息</span><span class="digits" id="remaining">${t}</span>${btn('less','−15s','')}${btn('more','+15s','')}${btn('pause',timer.paused?'继续':'暂停','')}${btn('stop',icon('x'),'','aria-label="结束计时"')}`
+}
+function startTimer(seconds){clearInterval(tickId);timer={end:Date.now()+seconds*1000,paused:false,left:seconds};drawTimer();tickId=setInterval(drawTimer,300)}
+function editExercise(i){
+ let x=ex(i),first=x.rows.map((r,j)=>`${j+1}　${r.type}　${r.w||'—'} × ${r.n||'—'}`);
+ modal('编辑此动作',`<div class="stack"><label class="form-field">动作名称<input id="ename" maxlength="80" value="${esc(x.name)}"></label>
+ <label class="form-field">重量的记录方式<select id="eunit">${options(units,x.unit,'')}</select></label>
+ <p>修改仅影响本日。改单位时原数值保留，不作换算。</p>
+ ${btn('editok','保存动作','btn solid',`data-i="${i}"`)}
+ ${x.rows.length?`<label class="form-field">选择要删除的组<select id="removeidx">${first.map((v,j)=>`<option value="${j}" ${j===x.rows.length-1?'selected':''}>${esc(v)}</option>`).join('')}</select></label>${btn('remove',icon('trash')+'删除选中组','btn danger',`data-i="${i}"`)}`:''}
+ ${btn('removeex','移除此动作','btn danger',`data-i="${i}"`)}</div>`)
+}
+function handleInput(el){
+ let num=el.type==='number';if(num&&!el.validity.valid){el.setAttribute('aria-invalid','true');return}
+ el.removeAttribute('aria-invalid');
+ let val=num&&el.value!==''?String(Number(el.value)):el.value;
+ if(num&&val!==''&&!/^\d+(?:\.\d+)?$/.test(val)){el.value='';toast('请填入普通的非负数');val=''}
+ if(el.dataset.prop){
+ let p=el.closest('.set'),i=+p.dataset.i,j=+p.dataset.j,r=ex(i).rows[j],k=el.dataset.prop;r[k]=val;
+ if(k==='type')updateEx(i);
+ if(k==='m')sizeNote(el);
+ if((k==='n'||k==='w')&&!val&&r.ok){r.ok=false;p.classList.remove('done');q('.tick',p).setAttribute('aria-pressed','false');refresh()}
+ }else if(el.dataset.field) day()[el.dataset.field]=val;
+ else if(el.dataset.wk)state.weeks[+el.closest('.week').dataset.week][el.dataset.wk]=val;
+ else return;
+ save()
+}
+document.addEventListener('input',e=>{if(e.target.tagName!=='SELECT'&&e.target.type!=='date')handleInput(e.target)});
+document.addEventListener('change',e=>{
+ let el=e.target;
+ if(el.id==='moveSelect'){selectedMove=el.value;$('hist').innerHTML=historyHTML();return}
+ if(el.tagName==='SELECT'||el.type==='date')handleInput(el)
+});
+document.addEventListener('focusout',e=>{
+ let el=e.target;if(el.type!=='number'||el.validity.valid)return;
+ let m='有效数字';if(el.min!=='')m=el.min+' 至 '+el.max+' 之间'+(el.step==='1'?'的整数':'的数字');
+ toast('请输入'+m+'，无效值未保存');
+ if(el.dataset.prop){let p=el.closest('.set');el.value=ex(+p.dataset.i).rows[+p.dataset.j][el.dataset.prop]}
+ else if(el.dataset.field)el.value=day()[el.dataset.field];
+ else if(el.dataset.wk)el.value=state.weeks[+el.closest('.week').dataset.week][el.dataset.wk];el.removeAttribute('aria-invalid')
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.set')&&e.target.tagName==='INPUT'){e.preventDefault();q(e.target.dataset.prop==='w'?'[data-prop=n]':'.feel',e.target.closest('.set')).focus()}});
+
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ let a=b.dataset.a,i=+(b.dataset.i??b.closest('[data-i]')?.dataset.i),x=ex(i),attr=`data-i="${i}"`,n=state.day;
+ switch(a){
+ case 'day':go(+b.dataset.d);break;
+ case 'resume':{let k=state.days.findIndex(d=>!d.complete);if(k>=0)go(k+1);break}
+ case 'log':case 'review':review=a==='review';render(true);break;
+ case 'calendar':modal('训练日历',cal());break;
+ case 'close':closeModal();break;
+ case 'rir':modal('余力怎么填',`<div class="readme"><p>做完这一组后，假如保持相同动作幅度和姿势，你觉得还能再做几次？</p><p><strong>0</strong>　已经做不出下一次标准动作。<br><strong>1–2</strong>　还能做一两次。<br><strong>3</strong>　还能做三次。</p><p>不确定时可以留空，在「感受」里写下发力位置或动作的变化。</p></div>`);break;
+ case 'rules':showRules();break;
+ case 'export':showData();break;
+ case 'snapshot':snapshot();closeModal();toast('请在下载中确认 HTML 副本');break;
+ case 'csv':download('逐组记录_'+today()+'.csv',csvData(),'text/csv;charset=utf-8');closeModal();break;
+ case 'backup':download('推拉腿备份_'+today()+'_'+clock()+'.json',JSON.stringify(state,null,2),'application/json');closeModal();break;
+ case 'restore':$('fileinput').click();break;
+ case 'confirmRestore':if(activeBackup){priorImport=state;state=activeBackup;activeBackup=null;timer=null;drawTimer();go(state.day);toast('数据已恢复')}break;
+ case 'revert':if(priorImport)confirmBox('撤销恢复','将还原导入前的日志，本次导入后的修改会被替换。','revok','确认撤销');break;
+ case 'revok':if(priorImport){state=priorImport;priorImport=null;go(state.day)}break;
+ case 'share':modal('本日摘要',`<div class="stack"><textarea id="sharetext" class="sharetext" readonly>${esc(shareText())}</textarea>${btn('copy',icon('copy')+'复制摘要','btn solid')}<p id="shareinfo">选取的训练日、每组表现和感受会一起复制，便于复盘。</p></div>`);break;
+ case 'copy':{let t=$('sharetext');t.select();let good=false;try{await navigator.clipboard.writeText(t.value);good=true}catch(_){try{good=document.execCommand('copy')}catch(_){}}$('shareinfo').textContent=good?'已经复制到剪贴板。':'文字已选中，请使用设备的复制功能。';break}
+ case 'toggle':{
+ let section=$('ex'+i),open=section.classList.toggle('open');opened[open?'add':'delete'](i);
+ qa('[data-a=toggle]',section).forEach(el=>el.setAttribute('aria-expanded',''+open));if(open)qa('.feel',section).forEach(sizeNote);break}
+ case 'tick':{
+ let p=b.closest('.set'),r=x.rows[+p.dataset.j];
+ if(!r.ok&&(blank(r.n)||blank(r.w))){let target=q(blank(r.w)?'[data-prop=w]':'[data-prop=n]',p);target.focus();toast(blank(r.w)?'请先填重量或器械读数，徒手填 0':'请先填完成次数');break}
+ r.ok=!r.ok;p.classList.toggle('done',r.ok);b.setAttribute('aria-pressed',String(r.ok));save();refresh();break}
+ case 'addrow':{
+ if(x.rows.length>=100){toast('单个动作最多记录 100 组');break}
+ let t=b.dataset.t,newrow={type:t,w:'',n:'',r:'',m:'',ok:false},j=x.rows.length;
+ if(t==='热身'){let k=x.rows.findIndex(r=>r.type!=='热身');if(k!==-1)j=k}
+ x.rows.splice(j,0,newrow);save();updateEx(i);q(`[data-j="${j}"] [data-prop=w]`,$('ex'+i)).focus();break}
+ case 'repeat':{
+ let w=work(x),k=w.findIndex((r,j)=>j>0&&!r.w&&w[j-1].w!==''&&!r.ok);
+ if(k===-1){toast('请先填写上一正式组的重量，已有数值会保留');break}
+ w[k].w=w[k-1].w;save();updateEx(i);q(`[data-j="${x.rows.indexOf(w[k])}"] [data-prop=n]`,$('ex'+i)).focus();break}
+ case 'use-prev':{
+ let prev=previous(x);if(!prev)break;let n=0;work(x).forEach((r,k)=>{if(r.w===''&&prev.rows[k]){r.w=prev.rows[k].w;n++}});
+ save();updateEx(i);toast(n?'已填入 '+n+' 组重量，原有记录保留':'没有可沿用的空白组');break}
+ case 'edit':editExercise(i);break;
+ case 'editok':{
+ let name=$('ename').value.trim();if(!name){$('ename').focus();return}
+ if(name!==x.name){x.name=name;x.hint='';x.goal=''}x.unit=$('eunit').value;save();closeModal();updateEx(i);break}
+ case 'remove':{
+ let j=+$('removeidx').value;confirmBox('删除这组记录',`将移除${x.name}的第 ${j+1} 行，包括这组的重量、次数和感受。`,'removeok','确认删除',attr+` data-j="${j}"`);break}
+ case 'removeok':x.rows.splice(+b.dataset.j,1);save();closeModal();updateEx(i);break;
+ case 'removeex':confirmBox('移除本日动作',`将移除本日的${x.name}和该动作全部记录，其他训练日不变。`,'removeexok','确认移除',attr);break;
+ case 'removeexok':day().ex.splice(i,1);opened=new Set([Math.max(0,i-1)]);save();closeModal();render();break;
+ case 'extra':modal('添加本日动作',`<div class="stack"><label class="form-field">动作名称<input id="ename" maxlength="80" placeholder="输入实际做的动作"></label><label class="form-field">重量的记录方式<select id="eunit">${options(units,units[0],'')}</select></label>${btn('extraok','添加动作','btn solid')}</div>`);break;
+ case 'extraok':{
+ let m=$('ename').value.trim();if(!m){$('ename').focus();return}
+ if(day().ex.length>=40){$('ename').value='';$('ename').placeholder='单日最多记录 40 个动作';return}
+ let k=day().ex.length;day().ex.push({name:m,unit:$('eunit').value,rows:[{type:'正式',w:'',n:'',r:'',m:'',ok:false}],hint:'',goal:'',rest:'90',planned:0});
+ opened.add(k);save();closeModal();render();$('ex'+k).scrollIntoView({block:'center'});break}
+ case 'finish':{let {hit,count}=stats(day());if(type(n)!==3&&(hit<count||!count)){
+ confirmBox('按实际训练量打卡',`已勾选 ${hit} / ${count} 个正式组。未勾选的组会保留原样，不计入完成组数。`,'finished','确认打卡');break}
+ finishDay();break}
+ case 'finished':finishDay();break;
+ case 'undo-day':day().complete=false;save();render();toast('已取消打卡，所有记录保留');break;
+ case 'timer':startTimer(+String(x.rest).split('–').pop());break;
+ case 'stop':timer=null;drawTimer();break;
+ case 'less':case 'more':{let left=Math.max(0,secondsLeft()+(a==='less'?-15:15));timer.end=Date.now()+left*1000;timer.left=left;drawTimer();break}
+ case 'pause':if(timer.paused){timer.paused=false;timer.end=Date.now()+timer.left*1000}else{timer.left=secondsLeft();timer.paused=true}drawTimer();break
+ }
+});
+function finishDay(){
+ day().complete=true;save();closeModal();render();
+ modal('第 '+pad(state.day)+' 天已打卡',`<div class="stack"><p>${type(state.day)===3?'休息日已完成。':'本日已勾选 '+stats(day()).hit+' 个正式组。'}之后仍可返回补充记录。</p>${state.day===28?btn('seeReview','查看训练回顾','btn solid'):btn('day','前往第 '+pad(state.day+1)+' 天 '+names[type(state.day+1)]+icon('right'),'btn solid',`data-d="${state.day+1}"`)}${btn('share',icon('copy')+'本日摘要')}${btn('close','留在本日','bare')}</div>`)
+}
+$('modal').addEventListener('click',e=>{if(e.target.closest('[data-a=seeReview]')){closeModal();review=true;render(true)}});
+window.addEventListener('resize',()=>qa('.feel').forEach(sizeNote));
+
+// Each record stores the default view, the target, and the cues for that lift.
+const moves={
+ lat:['高位下拉',143,'背阔肌','肱二头肌、肩胛周围肌群','调好压腿垫，脚掌踩实。正握略宽于肩，胸口微抬，身体只略向后倾。','先稳住躯干，想象把肘尖拉向两侧肋骨。横杆靠近上胸，手肘不再下移时就停。','让肘沿原路伸展，肩胛自然向上转。保持张力，别让配重砸落。','如果身体来回荡，先减轻重量。横杆始终在头前。','肘朝肋骨下拉','上放时控制重量'],
+ row:['坐姿绳索划船',129,'中背肌群','背阔肌、肱二头肌','双脚蹬稳踏板，膝微屈。坐骨压住座面，脊柱保持自然，握住把手。','肘向身后带，把手靠近上腹。肩胛向脊柱靠拢，在躯干仍稳定时停下。','先伸肘，再让肩胛顺势前移。感觉上背展开，腰不要跟着弓起。','需要大幅后仰才能拉到腹部，说明这组可以调轻。','肘向后，肩胛靠拢','伸肘，背部慢慢展开'],
+ straight:['绳索直臂下拉',117,'背阔肌','大圆肌、肱三头肌长头','高位滑轮，退后半步，髋部微屈。肘保持微弯，手臂抬至肩部舒适范围。','想象两侧腋窝向下收，肘角基本不变，手柄沿弧线扫到大腿前侧。','控制手柄沿弧线回到头前。腹部保持收紧，不借腰部反弓增加幅度。','如果变成屈肘下压，先减重，固定大臂与前臂的夹角。','腋下收紧，扫向大腿','沿弧线回到头前'],
+ fly:['反向蝴蝶机飞鸟',157,'三角肌后束','中斜方肌、菱形肌','面朝靠垫，胸口贴稳，调座椅使握把略低于肩。双肘微弯。','上臂向两侧打开，肘带动手走。上臂到躯干两侧附近就停。','肩膀保持放松，控制手臂在体前靠近，别让配重撞击。','若颈部先紧或胸口离垫，减少重量和打开幅度。','肘带动，两臂展开','胸贴垫，缓慢合拢'],
+ curl:['哑铃弯举',26,'肱二头肌','肱肌、肱桡肌','双脚站稳，掌心向前。肘部自然靠近身体，手腕与前臂保持一条直线。','屈肘把哑铃带向肩前，上臂尽量留在原位，身体不后仰。','逐渐伸肘，回到接近伸直的位置，保持对哑铃的控制。','若要甩髋或把肘顶到身前，降低重量或结束这组。','上臂稳定，屈肘上举','放慢伸肘速度'],
+ lateral:['哑铃侧平举',23,'三角肌中束','三角肌前束、冈上肌','哑铃垂于身侧，双肘微屈。手臂路径略偏向身前，手腕放松，拇指平或略朝上。','想象用肘向外推开两面墙。上臂抬到接近肩高或舒适高度，肩胛自然转动。','沿同一路径慢慢落回身侧，躯干稳住，下一次从静止起动。','一旦要耸肩、弹膝或侧摆，停止这组。不要刻意把小拇指翻高。','肘向外带到肩高','稳住躯干，缓慢下放'],
+ shoulder:['坐姿器械推肩',30,'三角肌前中束','肱三头肌','调节座椅让握把在耳旁附近。背部贴垫，脚踩稳，前臂尽量接近竖直。','手肘略在身体前方，沿器械轨迹推起，接近伸直时停，避免肋骨向前顶。','沿原轨迹回落至肩部舒服的位置，保持前臂在握把下方。','下背明显拱起或肩前侧有挤压感时，先停下来调整座椅和重量。','沿轨迹向上推','肘在握把下方'],
+ bench:['平板哑铃卧推',57,'胸大肌','肱三头肌、三角肌前束','头、上背、臀部有支撑，脚踩地。哑铃位于胸两侧，手腕在肘上方。','胸肌发力向上推，手臂略向中线靠拢。接近伸直时停，不必碰撞哑铃。','肘向斜下方打开，哑铃回到胸两侧，肩前侧仍舒适就够。','避免上臂与躯干完全呈直角，别为追求深度让肩膀向前滚。','向上推，轻微合拢','前臂稳，肘斜向外'],
+ rope:['绳索下压',87,'肱三头肌','前臂稳定肌群','绳索装在高位，上臂贴身，肘在身体两侧。膝微屈，躯干略向前。','保持肘的位置，用伸肘把绳端推向大腿两侧，末端自然分开。','缓慢屈肘，前臂回升到肘部仍能保持稳定的位置。','若身体下沉或大臂前后摆，减轻重量再做。','伸肘，绳端分开','上臂不动，慢慢屈肘'],
+ crunch:['器械卷腹',68,'腹直肌','腹斜肌','按器械标识调整座位，骨盆坐稳，双脚固定，胸前贴住软垫。','呼气，让下肋骨靠向骨盆，背部轻柔卷曲，用腹部带动阻力臂。','控制胸廓展开，回到自然直立，腰部不向后顶。','不要只低头或用手臂猛拉。不同卷腹机的支点和握把位置可能不同。','呼气，肋骨靠近骨盆','慢慢展开胸廓'],
+ press:['腿举机蹬腿',53,'股四头肌','臀大肌、大腿内收肌','坐稳，头背和臀部贴垫，双脚与肩大致同宽。选能让脚跟贴板的起始深度。','全脚掌蹬稳，膝盖沿脚尖方向移动。伸髋伸膝推开踏板，末端别猛锁膝。','缓慢屈膝，让踏板靠近。脚跟开始抬起或骨盆将离垫之前停止。','这里示范坐姿水平腿举。遇到不同轨道的机器，先按器械说明调整限位。','脚掌踩稳，膝随脚尖','臀部稳定，屈膝回落'],
+ rdl:['哑铃罗马尼亚硬拉',111,'臀大肌与大腿后侧','竖脊肌等躯干稳定肌群','从站立开始，哑铃靠近大腿，膝盖微屈。先绷紧腹部，再启动髋部。','从下方用脚掌压地，伸髋把身体带回直立。臀部收紧即可，无须向后仰。','把臀部向后送，躯干随髋前倾，哑铃贴腿下降。腿后侧拉紧且背部仍稳定时停。','先练徒手屈髋。重量无须落地，若开始弓腰就缩短幅度。','髋向前，身体站直','臀向后送，哑铃贴腿'],
+ ham:['坐姿腿弯举',80,'大腿后侧','小腿腓肠肌','膝关节对准器械转轴，大腿压垫固定。下方滚筒放在小腿后侧，略高于脚跟。','让脚跟向座椅下方卷。臀部和背部贴垫，大腿不抬起。','缓慢伸膝回到起始位，脚踝自然，配重保持受控。','出现膝后顶压或身体被带起，先停下调整滚筒位置。','脚跟向后卷','慢慢伸膝'],
+ calf:['站姿提踵',151,'小腿三头肌','足踝稳定肌群','前脚掌踩稳，手轻扶支撑，脚尖朝前或自然外展，膝微松。','前脚掌均匀向下压，让脚跟向上升。到顶端短暂停顿。','控制脚跟回到底面，让小腿逐渐放松，不借反弹。','保持脚踝稳定，别把重量滚到脚掌外缘或用膝盖弹起。','垂直提起脚跟','脚踝稳定，匀速下放'],
+ reverse:['仰卧反向卷腹',60,'腹直肌','腹斜肌、髋屈肌','躺在垫上，双手置于身侧，抬腿屈膝。上背和头放松贴垫。','呼气并将骨盆向肋骨方向卷起，尾骨和臀部轻轻离垫，保持膝盖弯曲。','慢慢将腰背和臀部放回垫上，腿回到起点，腰不要悬空。','不用追求臀部抬得很高，避免甩腿或把重量压到颈部。','短距离卷起骨盆','脊柱逐段落回垫上'],
+ incline:['上斜哑铃卧推',55,'胸大肌上部','三角肌前束、肱三头肌','将靠背调到适中的上斜角度，示范约 30°。脚踩稳，肩背贴垫，手腕在肘上方。','从上胸两侧向上推，手柄在肩上方轻微靠拢，保持肩背稳定。','缓慢屈肘，让哑铃回到上胸两侧，肘与躯干留出合适夹角。','不靠抬臀拱腰推起。这个动作保留在首日记录中。','向上推至肩上方','两侧回落，稳住肩背'],
+ dip:['助力双杠臂屈伸',44,'肱三头肌与胸肌','三角肌前束','先选足够的辅助量，按器械说明踩上踏板或跪上软垫。双手握稳，肩颈放松。','从舒适低点推压双杠，伸肘抬起身体，避免在顶端耸肩。','屈肘下降，肘向后。肩仍舒适、上臂约接近水平前就可以停。','辅助读数通常越高越容易。若有肩前侧疼痛，停止动作，不追求深度。','向下推杠，身体升起','肘向后，控制深度'],
+ overhead:['哑铃颈后臂屈伸',115,'肱三头肌','肩胛与躯干稳定肌群','坐稳，双手托紧单只哑铃的上端。上臂靠近耳旁，保持胸廓和骨盆稳定。','以肘为轴向上伸展前臂，上臂尽量保持原位，哑铃稳定在头顶上方。','屈肘让哑铃回到头后，控制到肩肘都舒适的幅度。','这是首日替代动作。若头顶活动受限或腰部需要反弓，按新计划用绳索下压。','上臂稳定，伸肘向上','慢慢屈肘至头后']
+};
+const moveGroups=[['拉日','lat','row','straight','fly','curl'],['推日','lateral','shoulder','bench','rope','crunch'],['腿日','press','rdl','ham','calf','reverse'],['首日补充','incline','dip','overhead']];
+const byName=Object.fromEntries(Object.entries(moves).map(([k,x])=>[x[0],k]));
+
+
+// Metric skeleton. Y vertical, Z forward. Parametric rings generate lit triangle meshes.
+const rad=Math.PI/180,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],I=[X,Y,Z],plus=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],times=(a,s)=>[a[0]*s,a[1]*s,a[2]*s],minus=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,b,s)=>[a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>times(a,1/(Math.sqrt(dot(a,a))||1)),mix=(a,b,u)=>mul(a,minus(b,a),u),len=a=>Math.sqrt(dot(a,a)),sine=a=>Math.sin(a*rad),cos=a=>Math.cos(a*rad);
+function frame(a,b,face=Z){
+ let u=unit(minus(b,a));if(Math.abs(dot(u,face))>.98)face=Math.abs(u[1])>.9?X:Y;
+ let x=unit(cross(u,face));return [x,u,cross(x,u)]
+}
+function at(p,B,x=0,y=0,z=0){return mul(mul(mul(p,B[0],x),B[1],y),B[2],z)}
+function tilt(a){return [X,[0,cos(a),sine(a)],[0,-sine(a),cos(a)]]}
+function ik(a,b,l,r,bend){
+ let L=minus(b,a),d=Math.min(l+r-.00003,len(L)),u=unit(L),e=(l*l+d*d-r*r)/(2*d),nu=unit(mul(bend,u,-dot(u,bend)));
+ return mul(mul(a,u,e),nu,Math.sqrt(Math.max(0,l*l-e*e)))
+}
+function construct(k,t,low=false) {
+ const v=[],f=[],labels=[],anchors=[],ground=[],steel=0x507174,bright=0xa4b9b8,pad=0x204449,edge=0x122e34,trim=0xbbea6d,black=0x172c38,cable=0x38565c,chrome=0xc0cbcd,skin=0xc7d5da,skin2=0xb8cbd0,shade=0x98adb2,light=0xe5edeb,shorts=0x29475b,seam=0x1d3343,red=0xff603b,fire=0xee482b,amber=0xff8155;
+ const pick=(keys,color=skin)=>keys.split(' ').includes(k)?red:color;
+ const mesh=(o,B,stack,c,N=14)=>{
+  const [A,L,Bz]=B,init=v.length/9;
+  if(low)N=Math.max(6,Math.floor(N*.62));
+  let col=[c>>16,(c>>8)&255,c&255],cs=[],ss=[];
+  for(let j=0;j<N;j++){cs.push(Math.cos(j*2*Math.PI/N));ss.push(Math.sin(j*2*Math.PI/N))}
+  for(let a=0;a<stack.length;a++){
+   let [h,w,d,dz=0,dx=0]=stack[a],before=stack[Math.max(0,a-1)],after=stack[Math.min(a+1,stack.length-1)],slope=after[0]-before[0]||.000001;
+   for(let j=0;j<N;j++){
+    let cx=cs[j],sz=ss[j],u=w*cx+dx,q=d*sz+dz;
+    let xx=d*cx,zz=w*sz,yy=-(xx*((after[1]-before[1])*cx+(after[4]||0)-(before[4]||0))+zz*((after[2]-before[2])*sz+(after[3]||0)-(before[3]||0)))/slope,g=1/Math.sqrt(xx*xx+zz*zz+yy*yy);
+    for(let i=0;i<3;i++)v.push(o[i]+u*A[i]+h*L[i]+q*Bz[i]);
+    for(let i=0;i<3;i++)v.push(g*(xx*A[i]+yy*L[i]+zz*Bz[i]));
+    v.push(...col);
+    if(a){let ix=init+a*N+j,iy=init+a*N+(j+1)%N;f.push(ix-N,ix,iy,ix-N,iy,iy-N)}
+   }
+  }
+ };
+ function ball(p,x,y,z,c,B=I,n=14){
+  let rings=[],m=low?5:n>13?9:6;
+  for(let j=0;j<=m;j++){let r=(j/m-.5)*Math.PI,g=Math.max(.001,Math.cos(r));rings.push([Math.sin(r)*y,x*g,z*g])}
+  mesh(p,B,rings,c,n)
+ }
+ function bone(a,b,shape,c,axis=Z,n=14){
+  let L=len(minus(b,a));if(L<.00001)return;
+  mesh(a,frame(a,b,axis),shape.map(([h,x,z,off=0])=>[h*L,x,z??x,off]),c,n)
+ }
+ function bar(a,b,w,c,n=12){bone(a,b,[[0,.00001],[0,w*.9],[.012,w],[.988,w],[1,w*.9],[1,.00001]],c,Z,n)}
+ function box(o,x,y,z,c,B=I){
+  let pts=[];for(let j=0;j<8;j++)pts.push(at(o,B,j&1?x/2:-x/2,j&2?y/2:-y/2,j&4?z/2:-z/2));
+  let j=0;
+  for(let face of [[0,4,6,2],[1,3,7,5],[0,1,5,4],[2,6,7,3],[0,2,3,1],[4,5,7,6]]){
+   let m=v.length/9,N=times(B[j>>1],j%2?1:-1);j++;
+   for(let i of face)v.push(...pts[i],...N,c>>16,(c>>8)&255,c&255);
+   f.push(m,m+1,m+2,m,m+2,m+3)
+  }
+ }
+ function padBox(o,x,y,z,c=pad,B=I){
+  const r=Math.min(y,z,x)*.24;box(o,x-2*r,y,z,c,B);box(o,x,y,z-2*r,c,B);
+  for(let a of [-1,1])for(let b of [-1,1]){
+    let P=at(o,B,a*(x/2-r),0,b*(z/2-r));
+    bar(mul(P,B[1],-y/2),mul(P,B[1],y/2),r,c,9)
+  }
+ }
+ function ell(a,b,x,z,c,face=Z,n=12){ball(mix(a,b,.5),x,len(minus(a,b))*.5,z,c,frame(a,b,face),n)}
+ function wheel(p,axis,r,width,c){bar(mul(p,axis,-width/2),mul(p,axis,width/2),r,c,18)}
+ function db(p,axis,scale=1){
+  let dir=unit(axis);wheel(p,dir,.016,.29*scale,chrome);
+  for(let s of [-1,1]){
+   let m=mul(p,dir,.112*scale*s);
+   wheel(m,dir,.083*scale,.075*scale,black);
+   wheel(mul(m,dir,s*.038*scale),dir,.071*scale,.006,steel);
+   wheel(mul(m,dir,s*.042*scale),dir,.046*scale,.009,edge);
+   wheel(mul(m,dir,s*.048*scale),dir,.022*scale,.006,trim)
+  }
+ }
+ const seated=['lat','row','shoulder','crunch','press','ham','fly','bench','incline','overhead'].includes(k);
+ let H=[0,seated?.547:.951,0],lean=0,flex=0,neck=0,pitch=10;
+ if(k==='lat')lean=-8-3*t;
+ if(k==='row')lean=6-10*t;
+ if(k==='straight')lean=17;
+ if(k==='rope')lean=7;
+ if(k==='shoulder')lean=-9;
+ if(k==='bench'||k==='incline'){H=[0,.511,0];lean=k==='bench'?-90:-60;pitch=17}
+ if(k==='fly')lean=6;
+ if(k==='press'){lean=-26;pitch=14}
+ if(k==='ham')lean=-9;
+ if(k==='rdl'){
+  let u=1-t,a=4+40*u;H=[0,.096+.432*cos(5+8*u)+.432*cos(a),.432*sine(5+8*u)-.432*sine(a)];lean=63*u;neck=-u*7
+ }
+ if(k==='crunch'){lean=-5+10*t;flex=51*t;neck=10*t}
+ if(k==='reverse'){H=[0,.139+.096*t,-.033*t];lean=-90-10*t;flex=15*t;neck=9;pitch=20}
+ if(k==='calf'){let a=28*t;H=[0,.951+.168*sine(a)+.088*(cos(a)-1),.168*(1-cos(a))+.088*sine(a)]}
+ if(k==='dip'){H=[0,.854+.325*t,-.079+.024*t];lean=19-10*t}
+ const basis=tilt(lean),B=tilt(lean+flex),C=tilt(lean+flex+neck);
+ const center=(h)=>{if(!flex)return mul(H,basis[1],h);
+   if(k==='reverse'){let p=[0,.139,-h];return plus(p,[0,.096*t*Math.pow(Math.max(0,1-h/.42),2),-.033*t*Math.max(0,1-h/.42)])}
+   let off=Math.min(.515,Math.max(0,h));
+   let base=mul(H,tilt(lean+off*.5*flex/.515)[1],off*(1-.000012*flex*flex*off/.515));return mul(base,h<0?basis[1]:B[1],h-off);
+ };
+ const chest=center(.54),Slocal=(x,h,z)=>at(chest,B,x,h,z),P=(x,h,z)=>at(center(h),k==='reverse'?tilt(-90):tilt(lean+flex*Math.min(1,Math.max(0,h/.52))),x,0,z);
+ const capH=k==='reverse'?tilt(-90):basis;
+ ball(H,.159,.119,.122,shorts,capH,20);
+ const torso=[[-.012,.131,.106],[.065,.146,.106],[.12,.126,.099],[.18,.122,.097],[.245,.136,.104],[.32,.154,.11],[.4,.173,.120],[.467,.183,.121],[.52,.179,.108],[.564,.156,.084],[.60,.093,.065],[.617,.052,.05]];
+ for(let i=1;i<torso.length;){
+  let j=flex?Math.min(i+1,torso.length-1):torso.length-1,h0=torso[i-1][0],h1=torso[j][0];
+  let a=center(h0),b=center(h1),rot=tilt(Math.atan2(b[2]-a[2],b[1]-a[1])/rad);
+  mesh(a,rot,torso.slice(i-1,j+1).map(([h,w,d],l)=>[h-h0+(l===0?-.004:.004),w,d]),skin,24);i=j+1
+ }
+ mesh(H,capH,[[.029,.149,.122],[.096,.148,.113],[.108,.144,.111],[.109,.113,.083]],shorts,22);
+ mesh(H,capH,[[.074,.15,.118],[.104,.148,.114]],seam,22);box(P(0,.089,.117),.047,.008,.001,trim,capH);
+ for(let s of [-1,1]){
+  ball(P(s*.086,.455,.082),.095,.076,.049,pick('bench dip',skin2),B,18);
+  ell(P(s*.016,.508,.099),P(s*.17,.496,.084),.036,.031,pick('incline bench',skin),B[2],16);
+  ell(P(s*.012,.598,-.033),P(s*.182,.528,-.026),.040,.066,skin2,B[2]);
+  ell(P(s*.041,.547,-.084),P(s*.052,.292,-.1),.061,.033,pick('row',skin2),B[2]);
+  ell(P(s*.153,.503,-.052),P(s*.074,.195,-.078),.059,.041,pick('lat straight',skin2),B[2],16);
+  ell(P(s*.145,.373,-.053),P(s*.108,.224,-.04),.042,.046,pick('lat straight',skin2),B[2]);
+  ball(P(s*.125,.47,-.076),.067,.077,.037,pick('row',skin),B);
+  for(let w=0;w<4;w++){
+   let h=.367-w*.067;
+   ball(P(s*.042,h,.091-(w>1?.011:0)),.045,.040,.022,pick('crunch reverse',skin),tilt(lean+flex*h/.52),12)
+  }
+  ell(P(s*.125,.319,.048),P(s*.098,.121,.067),.034,.018,skin2,B[2])
+ }
+ bar(center(.558),mul(center(.624),C[1],.062),.06,skin2);
+ let head=mul(center(.606),C[1],.14),J=(x,y,z)=>at(head,C,x,y,z);
+ mesh(head,C,[[-.112,.022,.031,.045],[-.10,.05,.06,.035],[-.063,.074,.079,.014],[-.019,.085,.095,.005],[.03,.084,.102,0],[.079,.076,.088,-.008],[.111,.05,.055,-.006],[.12,.001,.001]],skin,18);
+ for(let s of [-1,1]){
+  ball(J(s*.084,-.024,-.004),.013,.025,.016,skin2,C,10);
+  ball(J(s*.073,.045,-.033),.014,.041,.058,black,C,12);
+  if(!low){
+   ell(J(s*.018,.007,.098),J(s*.058,.009,.078),.0038,.003,shade,C[2],8);
+   ell(J(s*.022,-.009,.099),J(s*.052,-.009,.084),.0024,.0025,steel,C[2],8)
+  }
+ }
+ mesh(head,C,[[.045,.085,.099,-.004],[.068,.086,.107,.002],[.098,.079,.095,.007,.005],[.12,.059,.070,.017,.011],[.132,.024,.026,.033,.018],[.133,.001,.001,.033,.018]],black,20);
+ ball(J(0,.022,-.067),.075,.078,.043,black,C,14);
+ if(!low){ell(J(0,.008,.094),J(0,-.041,.108),.012,.009,skin2,C[2]);ball(J(0,-.067,.091),.022,.0025,.003,shade,C,9)}
+ const anklePts=[],kneePts=[],handPts=[],elbowPts=[],shoulderPts=[];
+ function tag(p){if(!labels.length)labels.push(p)}
+ function mark(p){if(!anchors.length)anchors.push(p)}
+ if(['lat','straight'].includes(k))tag(P(.14,.364,-.093));
+ if(k==='row')tag(P(.07,.435,-.121));
+ if(['bench','incline','dip'].includes(k))tag(P(.07,k==='incline'?.505:.45,.129));
+ if(['crunch','reverse'].includes(k))tag(P(.04,.27,.128));
+ if(k==='crunch')mark(P(.10,.467,.132));
+ if(k==='reverse')mark(H);
+
+ for(let s of [1,-1]){
+  let hip=at(H,capH,s*.093,0,0),K=plus(hip,[s*.027,-.043,.432]),A=[s*.131,.096,.539],foot=0;
+  if(!seated){K=[s*.109,.524,.04];A=[s*.119,.096,0]}
+  if(k==='row'||k==='press'){
+    A=k==='row'?[s*.15,.425,.811]:[s*.151,.517,.563+.287*t];
+    foot=k==='row'?-65:-86;K=ik(hip,A,.437,.432,[s*.075,1,0])
+  }
+  if(k==='rdl'){K=[s*.117,.096+.432*cos(5+8*(1-t)),.432*sine(5+8*(1-t))];A=[s*.123,.096,0]}
+  if(k==='calf'){K=plus(H,[s*.108,-.425,.012]);A=plus(H,[s*.119,-.855,0]);foot=28*t}
+  if(k==='ham'){let a=81-99*t;A=plus(K,[s*.004,-.43*cos(a),.43*sine(a)]);foot=-a+5}
+  if(k==='reverse'){let a=4+25*t;K=plus(hip,[s*.013,.425*cos(a),-.425*sine(a)]);A=plus(K,[0,.424*sine(a),.424*cos(a)]);foot=-62-30*t}
+  if(k==='dip'){K=plus(hip,[.018*s,-.414,.102]);A=plus(K,[0,-.065,-.414]);foot=67}
+  if(k==='fly'||k==='lat'){A=[s*.162,.096,.408];K=plus(hip,[s*.065,-.031,.424])}
+  if(k==='bench'||k==='incline'){A=[s*.223,.096,.52];K=[s*.204,.489,.412]}
+  anklePts.push(A);kneePts.push(K);
+  let legFace=seated?Y:Z;
+  if(k==='reverse'||k==='dip')legFace=Z;
+  let T=frame(hip,K,legFace),Q=frame(K,A,k==='ham'?tilt(foot)[2]:Z);
+  const onThigh=(u,x=0,z=0)=>at(mix(hip,K,u),T,x,0,z);
+  const onShin=(u,x=0,z=0)=>at(mix(K,A,u),Q,x,0,z);
+  bone(hip,K,[[0,.069,.083],[.15,.089,.107],[.4,.091,.098],[.66,.077,.081],[.84,.06,.059],[1,.051,.054]],shorts,legFace,16);
+  bone(hip,K,[[.54,.087,.094],[.73,.076,.078],[.745,.073,.077]],seam,legFace,16);
+  bone(hip,K,[[.707,.077,.081],[.73,.076,.079]],steel,legFace);
+  ball(at(hip,capH,-s*.021,-.015,-.051),.094,.096,.086,pick('rdl',shorts),capH,16);
+  if(k==='press'){ell(onThigh(.075,0,.052),onThigh(.887,0,.046),.078,.06,red,T[2]);tag(onThigh(.43,0,.116));mark(K)}
+  if(k==='ham')ell(onThigh(.095,-s*.058,-.022),onThigh(.87,-s*.044,-.036),.046,.058,fire,T[2]);
+  if(k==='ham'||k==='rdl'){
+   ell(onThigh(.07,0,-.047),onThigh(.886,0,-.035),.077,.064,red,T[2],16);
+   tag(onThigh(.4,-s*.06,-.067));mark(k==='rdl'?hip:A)
+  }
+  ball(K,.056,.061,.059,skin2,T,14);
+  bone(K,A,[[0,.051,.055],[.12,.054,.058],[.285,.061,.071,-.009],[.42,.058,.068,-.015],[.58,.049,.054,-.010],[.83,.031,.036],[1,.033,.038]],skin2,Q[2]);
+  ell(onShin(.085,0,-.035),onShin(.72,0,-.027),.055,.057,pick('calf',skin2),Q[2],14);
+  if(k==='calf'){tag(onShin(.36,0,-.093));mark(A)}
+  bone(K,A,[[.73,.039,.046],[.76,.039,.046],[.87,.034,.04],[1,.036,.042]],light,Q[2]);
+  bone(K,A,[[.735,.040,.047],[.767,.040,.047]],seam,Q[2]);
+  let shoe=tilt(foot),pt=(x,y,z)=>at(A,shoe,x,y,z);
+  ball(pt(0,-.029,.02),.053,.054,.083,black,shoe,14);
+  ball(pt(0,-.047,.088),.06,.039,.114,edge,shoe,14);
+  ball(pt(0,-.076,.067),.066,.020,.14,light,shoe,16);
+  bar(pt(s*.053,-.05,-.007),pt(s*.058,-.035,.07),.007,trim,8);
+  if(!low)for(let i=0;i<3;i++)bar(pt(-.03,-.001-.006*i,.048+i*.022),pt(.03,-.001-.006*i,.048+i*.022),.003,chrome,7)
+  if(!seated&&k!=='reverse'&&k!=='dip')ground.push([A[0],0,.073]);
+  if(seated&&!['row','ham','press'].includes(k))ground.push([A[0],0,A[2]+.071])
+ }
+ // Elbows solved from the grip targets, or from the fixed axes of isolation exercises.
+ for(let s of [1,-1]){
+  const S=Slocal(.197*s,-.007,k==='row'?.045-.071*t:k==='fly'?.031-.041*t:0);
+  let E,W,axis=Z,bend=[s*.55,-1,-.29];
+  const swing=(a,L=.339)=>[0,-L*cos(a),L*sine(a)];
+  switch(k){
+   case 'lat':W=[.365*s,chest[1]+.582-.564*t,.101-.042*t];bend=[.86*s,-1.47,.45];axis=X;break;
+   case 'row':W=[.125*s,.84,.707-.553*t];bend=[.37*s,-1,-1];break;
+   case 'straight':{
+    let a=119-122*t;E=plus(S,plus(swing(a,.307),[s*.041,0,0]));W=plus(E,swing(a+10));axis=X;break
+   }
+   case 'fly':{
+    let a=-2+76*t;E=plus(S,[s*.305*sine(a+12),-.049,.305*cos(a+12)]);W=plus(E,[s*.342*sine(a),.003,.342*cos(a)]);axis=Y;break
+   }
+   case 'curl':E=plus(S,[s*.022,-.31,.026]);W=plus(E,plus(swing(9+t*125,.335),[s*.058,0,0]));axis=X;break;
+   case 'lateral':{
+     let a=9+78*t;E=plus(S,[s*.306*sine(a),-.311*cos(a),.067*sine(a)]);
+     W=plus(E,[s*.308*sine(a-9),-.313*cos(a-9),.127]);axis=unit([-s*.28*sine(a),.03,1]);break
+   }
+   case 'shoulder':W=[s*(.373-.128*t),S[1]+.083+.56*t,.066-.083*t];bend=[s*.57,-1.22,.36];axis=X;break;
+   case 'bench':case 'incline':{
+    W=plus(S,[s*(.238-.279*t),.239+.406*t,(k==='bench'?.098:.157)*(1-t)+.019]);bend=[s*.81,-.68,.709];axis=unit([s,.01,.13]);break
+   }
+   case 'rope':E=plus(S,[s*.005,-.311,.043]);W=plus(E,plus(swing(102-t*85,.322),[s*(-.097+.097*t),0,0]));axis=unit([-s*.4,.82,.35]);break;
+   case 'crunch':W=Slocal(s*.174,-.022,.186);bend=[s*.37,-1,0];axis=Y;break;
+   case 'press':case 'ham':W=[s*.236,.502,.119];bend=[s*.64,-.25,-1];break;
+   case 'rdl':let az=.16+.066*(1-t)-S[2];E=plus(S,[s*.01,-Math.sqrt(.31**2-(az*.43)**2),az*.43]);W=plus(E,[-.042*s,-Math.sqrt(.34**2-(az*.57)**2),az*.57]);axis=X;break;
+   case 'calf':W=[s*.205,1.20,.554];bend=[.32*s,-1,-.32];axis=X;break;
+   case 'reverse':E=[.217*s,.083,-.25];W=[.207*s,.048,.085];break;
+   case 'dip':W=[.293*s,1.043,0];bend=[s*.246,-.08,-1];break;
+   case 'overhead':{
+    E=plus(S,[-s*.036,.304,-.028]);let a=-7-100*(1-t);W=plus(E,[-s*.108,.309*cos(a),.309*sine(a)]);axis=Y;break
+   }
+  }
+  if(!E)E=ik(S,W,.312,.343,bend);
+  shoulderPts.push(S);handPts.push(W);elbowPts.push(E);
+  const dir=unit(minus(W,E)),palm=mul(W,dir,-.064),fa=unit(minus(E,S));
+  let aF=unit(mul(dir,fa,-dot(dir,fa)));
+  if(k==='rope'||k==='overhead'||k==='dip')aF=Z;
+  let mid=mix(S,E,.53);
+  bone(S,E,[[0,.057,.069],[.2,.071,.074],[.4,.058,.061],[.57,.053,.062],[.82,.043,.045],[1,.038,.039]],skin2,aF,16);
+  ell(mul(mix(S,E,.24),aF,.027),mul(mix(S,E,.89),aF,.02),.044,.048,pick('curl',skin),aF,14);
+  ell(mul(mix(S,E,.176),aF,-.024),mul(mix(S,E,.89),aF,-.017),.049,.049,pick('rope overhead dip',skin2),aF,14);
+  if(k==='rope'||k==='overhead')ell(mul(mix(S,E,.23),X,.037*s),mul(mix(S,E,.85),X,.028*s),.034,.048,red,Z,14);
+  if(k==='curl')tag(mul(mid,aF,.069));if(['rope','overhead'].includes(k))tag(mul(mid,aF,-.066));
+  let D=mul(S,fa,.043);
+  ball(D,.079,.083,.084,skin,B,16);
+  ell(Slocal(.16*s,.038,.004),mix(S,E,.38),.066,.065,pick('lateral shoulder',skin),B[2],14);
+  ball(at(D,B,s*.034,.004,.015),.060,.081,.084,pick('lateral shoulder',skin),B,16);
+  ball(at(D,B,s*.007,0,-.042),.065,.057,.051,pick('fly',skin2),B,14);
+  if(['lateral','shoulder','fly'].includes(k))tag(at(D,B,s*.05,.012,k==='fly'?-.074:.02));
+  ball(E,.044,.044,.042,skin2);
+  bone(E,palm,[[0,.039,.04],[.12,.048,.049],[.28,.047,.049],[.51,.039,.041],[.81,.027,.032],[1,.026,.025]],skin,dir===Z?X:Z,14);
+  bone(E,palm,[[.84,.028,.033],[.965,.029,.03]],pad);
+  ball(W,.043,.058,.038,skin2,frame(E,W,axis),12);
+  let grip=unit(axis),knuckle=unit(cross(dir,grip));
+  if(!low){
+   for(let y=0;y<4;y++)ball(mul(mul(W,grip,(y-1.5)*.018),dir,.018),.011,.023,.024,skin,frame([0,0,0],dir,grip),8);
+   ball(mul(mul(W,knuckle,.026),dir,-.017),.019,.033,.019,skin,frame(E,W,axis),8)
+  }
+  if(['curl','lateral','bench','incline','rdl'].includes(k))db(W,axis,k==='lateral'?.82:k==='curl'?.88:1);
+  if(k==='lateral'||k==='fly'||k==='lat')mark(E);
+  if(k==='dip')mark(S);
+  mark(W)
+ }
+
+ const W=handPts[0],barMid=[0,W[1],W[2]],K=kneePts[0],A=anklePts[0],mirror=(p,s)=>[p[0]*s,p[1],p[2]],rod=(a,b,w=.024,c=steel)=>bar(a,b,w,c),pulley=(p)=>{wheel(p,X,.06,.046,black);wheel(p,X,.032,.058,bright)};
+ const beam=(a,b,w=.054,c=steel)=>box(mix(a,b,.5),w,len(minus(b,a)),w,c,frame(a,b));
+ const strut=(x,h,z)=>{box([x,h*.5,z],.062,h,.068,steel);box([x,.031,z],.23,.062,.214,edge)};
+ function rack(z,h,reach){
+  strut(0,h,z);beam([0,h-.024,z],[0,h-.024,reach]);pulley([0,h-.067,reach]);
+  box([0,.04,z],.673,.08,.23,edge);
+  for(let s of [1,-1])bar([s*.088,.075,z],[s*.088,h-.19,z],.012,bright);
+  for(let i=0;i<7;i++)box([0,.107+.033*i,z],.246,.028,.114,pad);
+  box([0,.33+.176*t,z],.24,.045,.12,steel);box([0,.33+.176*t,z-.063],.055,.012,.008,trim);
+  rod([0,h-.054,z],[0,h-.05,reach],.006,cable);rod([0,.354+.176*t,z],[0,h-.054,z],.005,cable)
+ }
+ if(seated){
+  let pressbench=k==='bench'||k==='incline',seatY=H[1]-.143;
+  box([0,.03,.038],.093,.06,.69,steel);box([0,.025,-.238],.458,.052,.094,edge);box([0,.025,.34],.448,.052,.094,edge);
+  strut(0,seatY,.019);padBox([0,seatY,.074],.343,.082,.42);
+  if(['shoulder','press','ham','bench','incline'].includes(k)){
+    const back=at(H,basis,0,.409,-.165);
+    padBox(back,.311,.90,.075,pad,basis);beam([0,.061,-.24],at(back,basis,0,.164,-.04),.066);
+    if(pressbench)box(at(back,basis,0,0,-.06),.077,.89,.057,steel,basis)
+  }
+ }
+ if(k==='lat'){
+  rack(.713,1.939,.154);rod([0,1.863,.144],barMid,.006,edge);
+  wheel(barMid,X,.016,.659,chrome);
+  for(let s of [-1,1]){
+    let a=plus(barMid,[s*.317,0,0]),b=plus(barMid,[s*.52,-.036,0]);
+    rod(a,b,.018,black);rod(mix(a,b,.935),b,.02,trim);
+    wheel([s*.128,.635,.265],X,.061,.213,pad)
+  }
+  beam([0,.637,.267],[0,.635,.704],.045);
+  beam([0,.035,.318],[0,.035,.692])
+ }
+ if(k==='row'){
+  box([0,.032,.673],.10,.064,1.295,steel);
+  strut(0,.858,1.233);pulley([0,.809,1.176]);
+  box([0,.339,.901],.082,.667,.086,steel);
+  box([0,.44,.918],.534,.342,.041,pad,tilt(24));
+  let a=plus(barMid,[0,.01,.088]);rod(a,[0,.81,1.171],.007,cable);
+  for(let h of handPts){rod(h,a,.012,bright);wheel(h,Z,.018,.146,edge)}
+ }
+ if(k==='straight'||k==='rope'){
+  let z=k==='rope'?.918:1.232,h=k==='rope'?2.031:2.22;
+  rack(z,h,z-.171);let top=[0,h-.087,z-.191];
+  if(k==='straight'){
+   wheel(barMid,X,.018,.627,black);rod(top,barMid,.006,cable);
+   wheel(barMid,X,.022,.183,steel)
+  }else{
+   let joint=plus(barMid,[0,.262-.077*t,.084+.062*t]);rod(top,joint,.006,cable);
+   for(let hand of handPts){let a=mix(joint,hand,1.105);rod(joint,a,.017,pad);ball(a,.029,.028,.029,black)}
+  }
+ }
+ if(k==='fly'){
+  padBox([0,.918,.198],.253,.414,.066,pad,tilt(6));
+  beam([0,.872,.222],[0,.8,.958]);
+  strut(0,1.578,.971);box([0,1.566,.455],.084,.055,1.06,steel);
+  box([0,1.558,.024],.474,.064,.079,steel);
+  for(let s of [1,-1]){
+   let a=[s*.195,1.516,.025],h=mirror(W,s),p=[h[0],a[1],h[2]];
+   wheel(a,Y,.072,.046,edge);beam(a,p,.036);rod(p,mul(h,Y,-.102),.013,bright);
+   wheel(h,Y,.022,.194,edge);wheel(plus(h,[0,.087,0]),Y,.023,.014,trim)
+  }
+ }
+ if(k==='shoulder'){
+  strut(0,1.402,-.509);box([0,1.343,-.509],1.06,.064,.069,steel);
+  for(let s of [1,-1]){
+   const h=mirror(W,s),pivot=[s*.498,1.344,-.505],fork=[s*.503,h[1],h[2]];
+   wheel(pivot,X,.067,.099,pad);beam(pivot,fork,.047);rod(fork,h,.016,bright);wheel(h,X,.023,.131,edge)
+  }
+ }
+ if(k==='crunch'){
+  let a=P(0,.445,.201);wheel(a,X,.069,.566,pad);
+  for(let s of [1,-1]){
+   let p=[s*.284,a[1],a[2]],q=[s*.296,.555,-.03];beam(p,q,.035);strut(q[0],.558,q[2]);wheel(q,X,.054,.042,steel);
+   let h=mirror(W,s);rod(h,mix(h,a,.16));wheel(h,Y,.019,.15,black)
+  }
+  wheel([0,.185,.594],X,.049,.496,pad);beam([0,.045,.268],[0,.185,.594])
+ }
+ if(k==='press'||k==='ham'){
+  for(let h of handPts)wheel(h,Z,.022,.269,pad);
+  wheel([0,.415,.085],X,.033,.532,steel);
+  if(k==='press'){
+   let z=A[2]+.104;
+   padBox([0,.585,z],.582,.49,.045,edge,tilt(4));
+   for(let s of [-1,1]){
+    for(let i=-3;i<=3;i++)box([s*.148,.584+i*.054,z-.025+i*.0038],.228,.009,.007,steel,tilt(4));
+    let x=s*.17;beam([x,.164,.17],[x,.164,1.19],.055,bright);beam([x,.157,z+.057],[x,.52,z+.057],.063);
+    box([x,.167,z+.047],.109,.11,.24,pad)
+   }
+   box([0,.091,1.13],.578,.185,.101,steel)
+  }else{
+   wheel([0,.64,.277],X,.059,.461,pad);
+   let shin=unit(minus(A,K)),r=plus(mix(K,A,.803),times([0,-shin[2],shin[1]],.09));
+   wheel([0,r[1],r[2]],X,.052,.498,edge);
+   for(let s of [1,-1]){
+    let p=[s*.26,K[1],K[2]],b=[s*.26,r[1],r[2]];
+    beam(p,b,.042);wheel(p,X,.067,.067,steel);beam(p,[s*.208,.073,.088],.043);beam([s*.208,.073,.088],[0,.073,.088],.051);beam(p,[s*.256,.64,.277],.036)
+   }
+  }
+ }
+ if(k==='calf'){
+  wheel([0,1.202,.556],X,.023,.65,pad);
+  for(let s of [1,-1])strut(s*.307,1.2,.556)
+ }
+ if(k==='reverse')padBox([0,.011,-.202],.682,.021,1.753,0x4d7378);
+ if(k==='dip'){
+  padBox([0,K[1]-.097,K[2]-.115],.477,.072,.424);
+  box([0,K[1]/2-.067,K[2]-.14],.118,K[1]-.14,.138,bright);
+  box([0,.036,-.14],.913,.071,.719,edge);
+  for(let s of [1,-1]){
+   let w=mirror(W,s);strut(s*.395,1.055,.196);rod([s*.395,1.043,.196],[w[0],w[1],.165]);wheel(w,Z,.026,.34,black)
+  }
+ }
+ if(k==='overhead'){let a=107*(1-t);db(plus(barMid,[0,-.065*cos(a),-.065*sine(a)]),[0,cos(a),sine(a)],.907)}
+ const focusMap={lat:[1,.16,2.17],row:[.721,.304,1.714],straight:[1.037,.296,2.31],fly:[.814,.167,1.872],curl:[.915,0,2.028],lateral:[.946,0,2.07],shoulder:[.922,0,2.041],bench:[.689,-.207,1.794],incline:[.792,-.097,1.895],rope:[.977,.17,2.195],crunch:[.748,.05,1.659],press:[.727,.207,1.883],rdl:[.922,0,2.041],ham:[.74,.234,1.736],calf:[.966,.02,2.135],reverse:[.36,-.255,1.388],dip:[1,.0,2.19],overhead:[.953,.0,2.152]};
+ let [cy,cz,span]=focusMap[k];
+ return {v:new Float32Array(v),f:new Uint16Array(f),center:[0,cy,cz],span,pitch,tag:labels[0],path:anchors[0],ground,handPts,elbowPts,shoulderPts,anklePts,kneePts}
+}
+
+
+
+// Orthographic camera, world-space lighting and a depth buffer. No driver, texture, or WebGL dependency.
+function camera(models,a,slope,w,h,zoom=1,offsetY=0){
+ let right=[cos(a),0,-sine(a)],eye=[sine(a)*cos(slope),sine(slope),cos(a)*cos(slope)],up=cross(eye,right);
+ let bounds=[1e4,-1e4,1e4,-1e4];
+ for(const m of models){
+  for(let i=0;i<m.v.length;i+=9){
+   const v=m.v,x=v[i],y=v[i+1],z=v[i+2],u=right[0]*x+right[2]*z,b=up[0]*x+up[1]*y+up[2]*z;
+   if(u<bounds[0])bounds[0]=u;if(u>bounds[1])bounds[1]=u;if(b<bounds[2])bounds[2]=b;if(b>bounds[3])bounds[3]=b
+  }
+ }
+ let scale=Math.min(w*.89/(bounds[1]-bounds[0]),h*.915/(bounds[3]-bounds[2]))*zoom;
+ let cx=(w-scale*(bounds[1]+bounds[0]))/2,cy=(h+scale*(bounds[3]+bounds[2]))/2+offsetY;
+ return {right,eye,up,scale,cx,cy,screen:p=>[cx+scale*dot(p,right),cy-scale*dot(p,up)]};
+}
+function raster(w,h){
+ const depth=new Float32Array(w*h),vertices=new Float32Array(35000*6);
+ return function(model,cam,pixels){
+  const {v,f}=model,{right:R,up:U,eye:D,scale,cx,cy}=cam,verts=vertices;
+  depth.fill(-1e6);pixels.fill(0);
+  let X=R[0],Z=R[2],u=U[0],y=U[1],z=U[2],e=D[0],d=D[1],g=D[2];
+  for(let i=0,j=0;i<v.length;i+=9,j+=6){
+   const a=v[i],b=v[i+1],c=v[i+2],nx=v[i+3],ny=v[i+4],nz=v[i+5];
+   verts[j]=cx+scale*(X*a+Z*c);verts[j+1]=cy-scale*(u*a+y*b+z*c);verts[j+2]=e*a+d*b+g*c;
+   const l=nx*X+nz*Z,o=nx*u+ny*y+nz*z,r=nx*e+ny*d+nz*g;
+   let diff=Math.max(0,-.48*l+.733*o+.484*r),fresnel=Math.max(0,.83-r),hot=v[i+6]>240&&v[i+7]<150;
+   let br=.478+.508*diff+.135*o+.089*Math.max(0,r);
+   let spec=34*Math.pow(Math.max(0,-.291*l+.428*o+.855*r),24)+fresnel*fresnel*26;
+   if(hot){br=.69+diff*.46;spec*=.47}
+   verts[j+3]=(v[i+6]*br+spec)*.985;verts[j+4]=v[i+7]*br+spec+2;verts[j+5]=v[i+8]*br+spec*1.05+4
+  }
+  for(let i=0;i<f.length;i+=3){
+   let a=f[i]*6,b=f[i+1]*6,c=f[i+2]*6;
+   const x0=verts[a],y0=verts[a+1],x1=verts[b],y1=verts[b+1],x2=verts[c],y2=verts[c+1];
+   let dx1=x1-x0,dx2=x2-x0,dy1=y1-y0,dy2=y2-y0,det=dx1*dy2-dy1*dx2;
+   if(Math.abs(det)<.00005)continue;
+   let left=Math.max(0,Math.ceil(Math.min(x0,x1,x2))),right=Math.min(w-1,Math.floor(Math.max(x0,x1,x2))),top=Math.max(0,Math.ceil(Math.min(y0,y1,y2))),bottom=Math.min(h-1,Math.floor(Math.max(y0,y1,y2)));
+   if(right<left||bottom<top)continue;
+   let sa=dy2/det,sb=-dy1/det,ta=-dx2/det,tb=dx1/det,z0=verts[a+2],dz1=verts[b+2]-z0,dz2=verts[c+2]-z0;
+   for(let row=top;row<=bottom;row++){
+    let n=row*w+left;
+    let p=(left-x0)*sa+(row-y0)*ta,q=(left-x0)*sb+(row-y0)*tb;
+    for(let col=left;col<=right;col++,n++,p+=sa,q+=sb){
+     if(p<-.000001||q<-.000001||p+q>1.000001)continue;
+     let z=z0+dz1*p+dz2*q;
+     if(z<=depth[n])continue;
+     depth[n]=z;const m=1-p-q,o=n*4;
+     pixels[o]=verts[a+3]*m+verts[b+3]*p+verts[c+3]*q;
+     pixels[o+1]=verts[a+4]*m+verts[b+4]*p+verts[c+4]*q;
+     pixels[o+2]=verts[a+5]*m+verts[b+5]*p+verts[c+5]*q;pixels[o+3]=255
+    }
+   }
+  }
+ }
+}
+
+
+
+const demoIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2.5 7v10l9.5 5 9.5-5V7ZM2.5 7l9.5 5 9.5-5M12 12v10"/></svg>';
+const reduced=()=>typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stopGlyph='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>',playGlyph='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>';
+const demoLink=(k,cl='')=>btn('demo',demoIcon+'<span>3D<span class="demoWord"> 示范</span></span>','demobtn '+cl,`data-key="${k}" aria-label="查看${moves[k][0]}的3D示范"`);
+const numberOfMoves=Object.keys(moves).length;
+let viewer=null,coverFrame=0;
+const reverseOrder=k=>k==='rdl'||k==='dip';
+function stageAt(k,t){
+ const u=Math.max(0,Math.min(1,t)),back=reverseOrder(k),stage=u<.088?0:u<=.488?1:2,
+ amount=stage===0?0:stage===1?Math.min(1,(u-.088)/.335):1-Math.min(1,(u-.488)/.465);
+ const p=(1-Math.cos(Math.PI*amount))/2;
+ return [back?1-p:p,stage===0?0:back?3-stage:stage]
+}
+function projector(canvas,k,compact=false){
+ let context=canvas.getContext('2d'),size=0,W=0,H=0,frame,repaint,ratio=1,yaw=moves[k][1],pitch,zoom=1,cam,lastScene,guide=true,trace;
+ let span=[0,.5,1].map(t=>construct(k,t,true)),poses=new Map(),steps=compact?23:46;
+ pitch=span[1].pitch;
+ function prepare(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  ratio=Math.min(Math.max(1.25,window.devicePixelRatio||1),compact?2:1.8,830/Math.max(w,h,1));
+  if(w<1||h<1)return false;
+  W=Math.max(1,Math.floor(ratio*w));H=Math.max(1,Math.floor(ratio*h));canvas.width=W;canvas.height=H;
+  frame=context.createImageData(W,H);repaint=raster(W,H);cam=null;size=w+10000*h;return true
+ }
+ function getModel(t){let n=Math.round(t*steps);if(!poses.has(n))poses.set(n,construct(k,n/steps,compact));return poses.get(n)}
+ function guideLines(m,t,cam,returning){
+  if(!trace)trace=Array.from({length:13},(_,i)=>construct(k,i/12,true).path);
+  const p=cam.screen(m.tag),ctx=context,r=ratio,trace2=trace.map(cam.screen);
+  let origin=cam.screen(m.path);
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.setLineDash([3*r,4*r]);ctx.lineWidth=1.75*r;ctx.strokeStyle='#007c69c7';
+  ctx.beginPath();trace2.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.setLineDash([]);
+  const dot=(x,y,clr,radius)=>{ctx.fillStyle=clr;ctx.strokeStyle='#fff';ctx.lineWidth=1.5*r;ctx.beginPath();ctx.arc(x,y,r*radius,0,Math.PI*2);ctx.fill();ctx.stroke()};
+  dot(origin[0],origin[1],'#00816a',3.6);
+  let shortTarget={rdl:'臀腿后侧',dip:'胸肌与三头肌',shoulder:'三角肌'}[k]||moves[k][2];
+  ctx.font=`600 ${13*r}px -apple-system, "PingFang SC", Arial, sans-serif`;
+  let tw=ctx.measureText(shortTarget).width+18*r,th=26*r,left=p[0]<=W*.49;
+  let x=left?9*r:W-9*r-tw;
+  let y=p[1]<(H*.47)?Math.max(7*r,p[1]-H*.19):Math.min(H-th-8*r,p[1]+H*.11);
+  let endX=x+tw*(left?1:0),endY=y+th*.5;
+  if(Math.abs(p[0]-endX)<r*13)y=p[1]<.5*H?9*r:H-th-9*r;
+  endY=y+th*.5;
+  ctx.beginPath();ctx.moveTo(...p);ctx.lineTo((endX+p[0])*.5,endY);ctx.lineTo(endX,endY);ctx.lineWidth=1.35*r;ctx.strokeStyle='#c14a2e';ctx.stroke();
+  dot(p[0],p[1],'#e45530',4);
+  ctx.fillStyle='#fff8f3';ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x,y,tw,th,6*r);else ctx.rect(x,y,tw,th);ctx.fill();
+  ctx.fillStyle='#a33316';ctx.textBaseline='middle';ctx.fillText(shortTarget,x+9*r,y+th*.52);
+  ctx.restore()
+ }
+ function draw(t,phase){
+  if((!W||size!==canvas.clientWidth+canvas.clientHeight*10000)&&!prepare())return;
+  if(!cam)cam=camera(span,yaw,pitch,W,H,1);
+  let m=getModel(t),c=cam;
+  if(zoom>1){
+   let p=cam.screen(span[1].tag);
+   let ox=(W*.5-p[0])*(zoom-1),oy=(H*.5-p[1])*(zoom-1);
+   let cx=(cam.cx-W*.5)*zoom+W*.5+ox,cy=(cam.cy-H*.5)*zoom+H*.5+oy;
+   let scale=cam.scale*zoom;
+   c={...cam,cx,cy,scale,screen:q=>[cx+scale*dot(q,cam.right),cy-scale*dot(q,cam.up)]}
+  }
+  repaint(m,c,frame.data);context.putImageData(frame,0,0);
+  context.save();context.globalCompositeOperation='destination-over';
+  const floor=c.screen([0,.009,k==='reverse'?-.16:.12]);
+  let gx=floor[0],gy=floor[1];let w=Math.min(c.scale*.79,W*.45);
+  context.translate(gx,gy);context.scale(w,Math.max(.056,.78*sine(pitch))*w);
+  let fog=context.createRadialGradient(0,0,.02,0,0,1);fog.addColorStop(0,compact?'#02191699':'#29453a42');fog.addColorStop(.57,compact?'#0219164d':'#344e4e1d');fog.addColorStop(1,'transparent');context.fillStyle=fog;context.fillRect(-1,-1,2,2);
+  context.restore();
+  if(guide&&!compact)guideLines(m,t,c,phase===2)
+ }
+ return {draw,view(){return [yaw,pitch]},turn(a,b){yaw=a;pitch=Math.min(61,Math.max(-5,b));cam=null},reset(){yaw=moves[k][1];pitch=span[1].pitch;zoom=1;cam=null},zoom(){zoom=zoom===1?1.38:1;return zoom},labels(){guide=!guide;return guide},dispose(){poses.clear()}}
+}
+function coverButton(k){
+ if(!k)return '';
+ return btn('demo',`<canvas id="miniPose" data-key="${k}" aria-hidden="true"></canvas><span>${playGlyph}${esc(moves[k][0])}</span>`,'demo-cover',`data-key="${k}" aria-label="打开${moves[k][0]}动作动画"`)
+}
+function setCover(){
+ if(typeof requestAnimationFrame==='undefined')return;
+ cancelAnimationFrame(coverFrame);
+ let el=$('miniPose');if(!el||!el.dataset.key||!el.getContext)return;
+ let k=el.dataset.key,vp=projector(el,k,true),start=performance.now(),last=-1000;
+ function step(now){
+  if(!el.isConnected){vp.dispose();return}
+  if(!document.hidden&&!$('modal').open&&el.getBoundingClientRect().bottom>0&&now-last>64){
+   vp.draw(stageAt(k,reduced()?.34:((now-start+1210)%4650)/4650)[0]);last=now
+  }
+  if(!reduced())coverFrame=requestAnimationFrame(step)
+ }
+ coverFrame=requestAnimationFrame(step)
+}
+function closeViewer(){
+ if(viewer){viewer.stop();viewer=null}
+ $('modal').classList.remove('coach-modal','all-modal');
+ if(typeof document!=='undefined'&&document.body)document.body.classList.remove('looking')
+}
+function allMoves(){
+ closeViewer();
+ modal('3D 动作库',`<p class="librarynote">共 ${numberOfMoves} 个动作。橙色标出主要发力区，绿色虚线显示动作轨迹。</p><div class="mLib">${moveGroups.map(([title,...items])=>`<section><h3>${title}</h3>${items.map(key=>btn('demo',`<canvas class="libfigure" aria-hidden="true" data-key="${key}"></canvas><span>${esc(moves[key][0])}<small>${esc(moves[key][2])}</small></span>${playGlyph}`,'libmove',`data-key="${key}"`)).join('')}</section>`).join('')}</div><p class="librarynote">按当前训练卡绘制。不同品牌的器械结构与活动范围会有差异。自定义动作暂不提供示范。</p>`);
+ $('modal').classList.add('all-modal');document.body.classList.add('looking');
+ const thumbs=qa('.libfigure',$('modal'));
+ function next(){
+  if(!thumbs.length||!$('modal').open)return;
+  const canvas=thumbs.shift();
+  if(canvas.isConnected){const app=projector(canvas,canvas.dataset.key,true);app.draw(.59);app.dispose();requestAnimationFrame(next)}
+ }
+ requestAnimationFrame(next)
+}
+function showMovement(k){
+ if(!Object.hasOwn(moves,k))return;
+ closeViewer();
+ const [title,angle,target,secondary,setup,pull,back,mistake,doC,undoC]=moves[k];
+ let fromFirst=reverseOrder(k);
+ const cues=[['准备',setup],['发力',pull],['还原',back]];
+ const steps=fromFirst?[0,2,1]:[0,1,2];
+ modal(title,`<div class="coach-body"><div class="model-side">
+ <div class="viewbar">${['推荐','正面','侧面','背面'].map((item,i)=>btn('view',item,i?'viewbtn':'viewbtn active',`data-look="${i}"`)).join('')}${btn('enlarge','放大','viewbtn enlarger')}</div>
+ <div class="stage"><canvas id="motion" role="img" aria-label="${title}三维循环示范，可左右拖动旋转"></canvas></div>
+ <div class="captionbar"><span class="phase" id="phase">准备</span><strong id="cue">调整起始位置</strong>${btn('labels','标注开','viewbtn','aria-pressed="true"')}</div>
+ <div class="transport">${btn('play',stopGlyph,'playbtn','aria-label="暂停示范"')}<input id="scrub" aria-label="拖动查看动作" type="range" min="0" max="1000" value="0" step="1">${btn('rate','1×','viewbtn rate','aria-label="播放速度"')}</div>
+ <div class="keys"><span>拖动模型旋转视角</span><span>虚线为动作轨迹</span></div>
+ </div><div class="form-side">
+ <div class="muscle"><div><i></i>主要发力</div><h3>${target}</h3><p>协同发力　${secondary}</p></div>
+ <div class="chapters">${steps.map(i=>btn('cue',`<b>${cues[i][0]}</b><span>${cues[i][1]}</span>`,'chapter',`data-ch="${i}"`)).join('')}</div>
+ <div class="correction"><b>动作提醒</b><p>${mistake}</p></div>
+ <p class="safety">点击上方步骤可定格查看。动作幅度以能控制、无痛为准，出现关节痛或刺痛时停止。</p>
+ </div></div><div class="demotail">${btn('library',demoIcon+'动作库','btn subtle')}${btn('close','回到日志','btn solid')}</div>`);
+ const popup=$('modal');popup.classList.add('coach-modal');document.body.classList.add('looking');
+ const canvas=$('motion'),engine=projector(canvas,k);
+ let progress=reduced()?.33:0,rate=1,paused=reduced(),drag=null,raf,prev=0,stamp=0,phase=-1,killed=false;
+ function draw(){
+   const [t,i]=stageAt(k,progress);engine.draw(t,i);
+   if(phase!==i){
+    $('phase').textContent=cues[i][0];$('cue').textContent=i===0?'调整起始姿势':i===1?doC:undoC;
+    qa('[data-ch]',popup).forEach(x=>x.classList.toggle('now',+x.dataset.ch===i));phase=i
+   }
+   $('scrub').value=Math.round(progress*1000)
+ }
+ function pause(b){
+  paused=b;const button=q('[data-a=play]',popup);button.innerHTML=b?playGlyph:stopGlyph;button.setAttribute('aria-label',b?'播放示范':'暂停示范');prev=0;
+ }
+ function loop(ts){
+  if(killed||!popup.open||!canvas.isConnected)return;
+  if(!paused&&!document.hidden&&ts-stamp>31){
+   if(prev)progress=(progress+Math.min(100,ts-prev)*rate/4900)%1;
+   prev=ts;stamp=ts;draw()
+  }
+  raf=requestAnimationFrame(loop)
+ }
+ function selectView(v){qa('[data-look]',popup).forEach(el=>el.classList.toggle('active',+el.dataset.look===v))}
+ function act(a,b){
+  switch(a){
+   case 'view':{let l=+b.dataset.look;selectView(l);if(!l){engine.reset();q('.enlarger',popup).textContent='放大'}else engine.turn([angle,0,90,180][l],l===2?5:10);break}
+   case 'enlarge':b.textContent=engine.zoom()===1?'放大':'缩小';break;
+   case 'labels':{let visible=engine.labels();b.textContent=visible?'标注开':'标注关';b.setAttribute('aria-pressed',String(visible));break}
+   case 'play':pause(!paused);break;
+   case 'rate':rate=rate===1?.5:rate===.5?.25:1;b.textContent=rate+'×';break;
+   case 'cue':{
+    pause(true);
+    progress=[.012,.446,.90][steps.indexOf(+b.dataset.ch)];
+    if(popup.scrollTop>0&&canvas.getBoundingClientRect().top<q('.modalhead',popup).getBoundingClientRect().bottom)
+     popup.scrollTo({top:0,behavior:reduced()?'instant':'smooth'});
+    break
+   }
+   default:return
+  }
+  draw()
+ }
+ canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,pose:engine.view()};canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointermove=e=>{if(!drag)return;engine.turn(drag.pose[0]-.62*(e.clientX-drag.x),drag.pose[1]+.36*(e.clientY-drag.y));selectView(-1);draw()};
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>drag=null;
+ $('scrub').oninput=e=>{pause(true);progress=+e.target.value/1000;draw()};
+ const obs=new ResizeObserver(()=>{if(!killed)draw()});obs.observe(canvas);
+ viewer={act,stop(){killed=true;obs.disconnect();cancelAnimationFrame(raf);engine.dispose()}};
+ pause(paused);draw();raf=requestAnimationFrame(loop)
+}
+function hookDemo(){
+ if(typeof window==='undefined'||!document.body)return;
+ $('modal').addEventListener('close',()=>{if(!$('modal').open)closeViewer()});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  let a=b.dataset.a;
+  if(a==='demo')showMovement(b.dataset.key);
+  else if(a==='library')allMoves();
+  else if(a==='sync'){if(cloud)syncPanel();else showData()}
+  else if(viewer)viewer.act(a,b)
+ });
+}
+
+
+
+// The downloadable document never contacts a server. The private edition uses per-user conditional revisions.
+let baseline=structuredCloneSafe(seed),rev=0,pendingCloud=null,inFlight=false,retry=false,dirtyToServer=false,needsRemote=false,queuedTimer,firstPull=!localBefore,updatedWhen=0;
+let syncText=cloud?'正在连接':'已保存到本机',syncMode='',syncReason='';
+const recordOf=s=>({schema:s.schema,days:s.days,weeks:s.weeks,day:s.day});
+const equalData=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const equalLog=(a,b)=>equalData(a.days,b.days)&&equalData(a.weeks,b.weeks);
+function compareLog(base,mine,theirs,priority=''){
+ let conflicts=[];
+ const compare=(b,m,r,path)=>{
+  if(equalData(m,r)||equalData(b,r))return m;
+  if(equalData(b,m))return r;
+  if(Array.isArray(m)&&Array.isArray(b)&&Array.isArray(r)&&m.length===b.length&&r.length===b.length){
+   return m.map((x,i)=>compare(b[i],x,r[i],path.concat(i)))
+  }
+  if(m&&b&&r&&[m,b,r].every(x=>typeof x==='object'&&!Array.isArray(x))){
+   if(path.at(-2)==='ex'&&(m.name!==b.name||r.name!==b.name||m.unit!==b.unit||r.unit!==b.unit)){}
+   else{
+    let ans={};for(const key of new Set([...Object.keys(m),...Object.keys(r)])){
+     if(!['__proto__','constructor','prototype'].includes(key))ans[key]=compare(b[key],m[key],r[key],path.concat(key))
+    }
+    return ans
+   }
+  }
+  conflicts.push({path,mine:m,remote:r});return priority==='remote'?r:m
+ };
+ let combined={schema:seed.schema,day:mine.day,days:compare(base.days,mine.days,theirs.days,['days']),weeks:compare(base.weeks,mine.weeks,theirs.weeks,['weeks'])};
+ for(let d of combined.days)for(let e of d.ex)for(let row of e.rows)if(!row.n||!row.w)row.ok=false;
+ return {combined,conflicts}
+}
+function signalSync(msg,mode='',reason=''){
+ syncText=msg;syncMode=mode;syncReason=reason;
+ for(const el of qa('.save')){el.textContent=msg;el.dataset.mode=mode;el.title=reason||'查看同步状态'}
+ const box=$('liveSync');if(box){box.textContent=msg+(reason?'。'+reason:'')}
+}
+function stashRevision(n,base,when){
+ rev=n;baseline=structuredCloneSafe(recordOf(base));updatedWhen=when||0;
+ try{localStorage.setItem(hostkey+':base',JSON.stringify({n,body:baseline,updatedWhen}))}
+ catch(_){signalSync('本机空间不足','bad','请导出带记录的副本')}
+}
+function syncPanel(){
+ let details='';
+ if(pendingCloud){
+  let {conflicts}=compareLog(baseline,state,pendingCloud.body);
+  details=`<div class="syncbox"><b>同一处记录被两台设备修改</b><p>不同位置的编辑会一起保留。以下冲突需要你选择采用哪一边。</p>${conflicts.slice(0,5).map(({path,mine,remote})=>{
+   let [kind,dayN,,exN,,setN]=path;
+   let label=kind==='days'?`第 ${dayN+1} 天 ${state.days[dayN].ex[exN]?.name||''}${Number.isInteger(setN)?' 第 '+(setN+1)+' 行':''}`:`第 ${dayN+1} 周`;
+   let field=({w:'重量',n:'次数',r:'余力',m:'感受',type:'组别',kg:'体重',cm:'腰围',notes:'备注',note:'日记',ok:'完成'})[path.at(-1)]||'记录';
+   const fmt=v=>v&&typeof v==='object'?'组次或动作调整':String(v??'').slice(0,60)||'空';
+   return `<p><b>${esc(label)} ${esc(field)}</b><br>本机　${esc(fmt(mine))}<br>云端　${esc(fmt(remote))}</p>`
+  }).join('')}</div>${btn('mine','冲突处用本机记录','btn solid')}${btn('remote','冲突处用云端记录','btn')}`;
+ }
+ modal('数据同步',`<div class="stack"><div class="syncbox"><b id="liveSync">${esc(syncText)}${syncReason?'。'+esc(syncReason):''}</b><p>${updatedWhen?'上次云端写入 '+new Date(updatedWhen).toLocaleString('zh-CN'):'还没有新的云端记录'}</p></div>${details}
+ <p>在 iPhone 和 Mac 打开同一个私人网址并输入你的访问密码即可自动双向同步。输入后自动提交，切回页面时自动检查更新。</p>
+ <p>断网时在已打开的页面继续填写，连接恢复后会重试。离线 HTML 文件独立保存记录。要把旧记录移到这里，请在原文件导出 JSON，再在此处从备份恢复。</p>
+ ${syncText==='点击登录同步'?btn('openLogin','输入访问密码','btn solid'):btn('syncnow','立即同步','btn solid')}${btn('export','备份与导入','btn')}</div>`)
+}
+function refreshSync(){
+ if(cloud)signalSync(syncText,syncMode,syncReason)
+}
+function autoQueue(delay=580){
+ if(!cloud||blocked)return;
+ dirtyToServer=!equalLog(state,baseline);
+ if(dirtyToServer){firstPull=false;signalSync(pendingCloud?'需要选择版本':'待同步',pendingCloud?'bad':'work');clearTimeout(queuedTimer);queuedTimer=setTimeout(()=>exchange(),delay)}
+}
+function persistCombined(value){
+ let raw=JSON.stringify(value);
+ let current=localStorage.getItem(hostkey);
+ if(current&&current!==saved)throw Error('other');
+ localStorage.setItem(hostkey,raw);saved=raw;state=value;dirty=false
+}
+function updateAfterPull(){
+ const where=window.scrollY;
+ opened=new Set([...opened].filter(i=>i<day().ex.length));
+ if(!opened.size)opened.add(0);
+ render(false);window.scrollTo(0,where)
+}
+function holdChanges(){
+ if($('modal').open&&!$('liveSync'))return true;
+ const e=document.activeElement;
+ return !!(e&&['INPUT','TEXTAREA','SELECT'].includes(e.tagName)&&e.closest('main'))
+}
+async function getServer(url,options){
+ let controller=new AbortController(),t=setTimeout(()=>controller.abort(),12000);
+ try{
+  const response=await fetch(url,{...options,cache:'no-store',credentials:'same-origin',signal:controller.signal});
+  if(response.status===409)throw Error('race');
+  if(response.status===413)throw Error('size');
+  if(response.status===401||response.status===403||response.redirected||!(response.headers.get('content-type')||'').includes('application/json'))throw Error('signin');
+  if(!response.ok)throw Error('offline');
+  return await response.json()
+ }finally{clearTimeout(t)}
+}
+async function exchange(force=false){
+ if(!cloud||blocked)return;
+ if(inFlight){if(force)retry=true;return}
+ if(pendingCloud&&!force){signalSync('需要选择版本','bad','同一处记录有不同修改，点此处理');return}
+ inFlight=true;
+ try{
+  if(!navigator.onLine)throw Error('offline');
+  const raw=await getServer('/api/log',{headers:{'x-log-revision':String(rev)}});
+  if(!Number.isSafeInteger(raw.revision)||raw.revision<0)throw Error('invalid');
+  if(!raw.same){
+   const remote=raw.body||seed;
+   if(!valid(remote))throw Error('invalid');
+   if(raw.revision===0&&rev>0)throw Error('invalid');
+   const result=compareLog(baseline,state,remote);
+   if(result.conflicts.length){
+    pendingCloud={body:remote,revision:raw.revision,touched:raw.touched};
+    signalSync('需要选择版本','bad','点此选择采用哪台设备的记录');if($('liveSync')||!$('modal').open)syncPanel();return
+   }
+   const next=result.combined,changed=!equalLog(next,state);
+   if(changed&&holdChanges()){
+    needsRemote=true;signalSync('等待合并','work','退出输入框后自动合并');return
+   }
+   if(firstPull&&raw.body&&!review)next.day=remote.day;
+   let redraw=changed||next.day!==state.day;
+   if(redraw)persistCombined(next);
+   stashRevision(raw.revision,remote,raw.touched);
+   if(redraw)updateAfterPull()
+  }
+  firstPull=false;needsRemote=false;pendingCloud=null;
+  if(!equalLog(state,baseline)){
+   const copy=structuredCloneSafe(recordOf(state));
+   signalSync('同步中','work');
+   let result=await getServer('/api/log',{method:'PUT',headers:{'Content-Type':'application/json','X-Log-Write':'1'},body:JSON.stringify({revision:rev,body:copy})});
+   if(result.revision!==rev+1)throw Error('invalid');
+   stashRevision(result.revision,copy,result.touched)
+  }
+  dirtyToServer=!equalLog(state,baseline);
+  if(dirtyToServer){retry=true;signalSync('待同步','work')}else signalSync('已同步')
+ }catch(err){
+  if(err.message==='race'){retry=true;signalSync('正在合并','work')}
+  else if(err.message==='signin'){signalSync('点击登录同步','bad','需要验证访问密码后才能同步云端');if(!$('modal').open)showLoginModal()}
+  else if(err.message==='invalid'||err.message==='size')signalSync('同步需检查','bad','已保留本机内容，请先下载备份')
+  else if(err.message==='other')signalSync('另一个标签页已更改','bad','请先备份本页，再刷新')
+  else signalSync('仅本机 · 待联网','bad','暂时无法连接，恢复后会自动重试')
+ }finally{
+  inFlight=false;if(retry){retry=false;clearTimeout(queuedTimer);queuedTimer=setTimeout(()=>exchange(),450)}
+ }
+}
+function startSync(){
+ if(!cloud||blocked)return;
+ try{
+  let v=JSON.parse(localStorage.getItem(hostkey+':base')||'null');
+  if(v&&Number.isInteger(v.n)&&v.body&&valid(v.body)){rev=v.n;baseline=v.body;updatedWhen=v.updatedWhen||0}
+ }catch(_){}
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  if(b.dataset.a==='syncnow'){closeModal();signalSync('同步中','work');exchange(true)}
+  if(['mine','remote'].includes(b.dataset.a)&&pendingCloud){
+   const picked=compareLog(baseline,state,pendingCloud.body,b.dataset.a);
+   try{
+    priorImport=structuredCloneSafe(state);persistCombined(picked.combined);
+    stashRevision(pendingCloud.revision,pendingCloud.body,pendingCloud.touched);pendingCloud=null;closeModal();updateAfterPull();autoQueue(0);exchange(true)
+   }catch(_){signalSync('本机存储异常','bad','请先下载备份再刷新')}
+  }
+ });
+ window.addEventListener('online',()=>exchange(true));
+ window.addEventListener('focus',()=>exchange());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden||dirtyToServer)exchange()});
+ document.addEventListener('focusout',()=>{if(needsRemote)setTimeout(()=>exchange(),150)});
+ $('modal').addEventListener('close',()=>{if(needsRemote)exchange()});
+ window.addEventListener('storage',e=>{
+  if(e.key!==hostkey||!e.newValue||e.newValue===saved||dirty||blocked)return;
+  try{
+   const other=JSON.parse(e.newValue);
+   if(!valid(other)||holdChanges())return;
+   other.day=state.day;state=other;saved=e.newValue;updateAfterPull();exchange()
+  }catch(_){}
+ });
+ setInterval(()=>{if(!document.hidden)exchange()},13000);
+ exchange()
+}
+
+
+
+// ===== Vercel 个人密码登录模块 =====
+function showLoginModal(msg = '') {
+  modal('输入访问密码', `<div class="stack">
+    <p>验证一次后，当前设备会自动保持登录状态并同步云端记录。</p>
+    <label class="form-field">访问密码<input id="loginPwd" type="password" autocomplete="current-password" placeholder="输入你在 Vercel 设置的 ACCESS_PASSWORD"></label>
+    ${msg ? `<p style="color:#a63a1b">${esc(msg)}</p>` : ''}
+    <div class="line confirm">${btn('close', '先离线查看')}${btn('doLogin', '登录并同步', 'btn solid')}</div>
+  </div>`);
+  setTimeout(() => { const el = $('loginPwd'); if (el) el.focus(); }, 60);
+}
+
+async function submitLogin() {
+  const el = $('loginPwd');
+  if (!el) return;
+  const pwd = el.value.trim();
+  if (!pwd) { el.focus(); return; }
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ password: pwd })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      showLoginModal(data.error || '密码错误，请重试');
+      return;
+    }
+    closeModal();
+    toast('登录成功，正在同步云端记录');
+    signalSync('同步中', 'work');
+    exchange(true);
+  } catch (_) {
+    showLoginModal('网络暂时无法连接，请稍后重试');
+  }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]');
+  if (!b) return;
+  if (b.dataset.a === 'doLogin') submitLogin();
+  if (b.dataset.a === 'openLogin') showLoginModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target && e.target.id === 'loginPwd') {
+    e.preventDefault();
+    submitLogin();
+  }
+});
+
+if(!valid(state)){blocked=true;warn('数据格式异常，请先备份。')}
+opened=new Set([Math.max(0,day().ex.findIndex(x=>work(x).some(r=>!r.ok)))]);
+render();
+setStatus(blocked?'未保存':'已保存到本机');hookDemo();startSync()
+
+</script>
+</body>
+</html>
