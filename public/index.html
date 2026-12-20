@@ -488,6 +488,51 @@ button.demobtn{height:36px;color:#105445;font-size:14px;white-space:nowrap;gap:5
 }
 @media print{.demo-cover,.demobtn,.coach-modal,.all-modal{display:none!important}}
 
+
+/* ===== Mobile Bottom Navigation Bar (iPhone-optimized) ===== */
+.bottom-nav{display:none}
+@media(max-width:760px){
+  header{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  header .tabs{display:none!important}
+  .topin{height:54px}
+  .layout{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .bottom-nav{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:20;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-top:1px solid var(--line);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 18px rgba(10,57,51,.06);
+  }
+  .bottom-nav button{
+    flex-direction:column;
+    gap:3px;
+    min-height:48px;
+    border-radius:12px;
+    color:var(--sub);
+    font-size:11px;
+    font-weight:600;
+    padding:4px 2px;
+    transition:transform .12s,background .15s,color .15s;
+  }
+  .bottom-nav button svg{width:21px;height:21px}
+  .bottom-nav button.active{
+    color:var(--pine);
+    background:#e9f4ec;
+  }
+  .bottom-nav button:active{transform:scale(.94)}
+  #timerbox{bottom:calc(72px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+  body:has(#timerbox:not([hidden])) .toast{bottom:calc(138px + env(safe-area-inset-bottom))}
+  .mobile-save .btn, .mobile-save button[data-a="calendar"]{display:none}
+}
+@media print{.bottom-nav{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -502,6 +547,7 @@ button.demobtn{height:36px;color:#105445;font-size:14px;white-space:nowrap;gap:5
 <aside><div class="card" id="calendar"></div><div class="card help" id="guide"></div></aside>
 <main id="main"><div class="card pad"><h2>推拉腿 28 天训练日志</h2><p style="margin-top:10px">请将文件下载到本机后用浏览器打开。如果当前窗口仅能预览，无法填写，可以使用随附的 Word 表格。</p></div></main>
 </div>
+<nav class="bottom-nav" id="bottomNav" aria-label="底部导航"></nav>
 <dialog id="modal" aria-labelledby="mtitle"></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 <div id="timerbox" hidden></div>
@@ -707,6 +753,13 @@ function sizeNote(t){if(t.offsetParent){t.style.height='auto';t.style.height=Mat
 function render(top=false){
  $('nav').innerHTML=btn('log',icon('pen')+'<span><span class="long">逐组</span>记录</span>',review?'':'active',`aria-pressed="${!review}"`)+btn('review',icon('chart')+'<span><span class="long">训练</span>回顾</span>',review?'active':'',`aria-pressed="${review}"`);
  $('nav').innerHTML+=btn("library",demoIcon+"动作库","","aria-label=\"3D 动作库\"");
+ if($('bottomNav')){
+  $('bottomNav').innerHTML=
+   btn('log',icon('pen')+'<span>记录</span>',!review?'active':'',`aria-pressed="${!review}"`)+
+   btn('calendar',icon('cal')+'<span>日历</span>','','aria-label="28 天训练日历"')+
+   btn('library',demoIcon+'<span>动作库</span>','','aria-label="3D 动作库"')+
+   btn('review',icon('chart')+'<span>回顾</span>',review?'active':'',`aria-pressed="${review}"`);
+ }
  $('exportBtn').innerHTML=icon('download')+'<span>备份<span class="long">与导出</span></span>';
  $('main').innerHTML=review?reviewHTML():training();
  aside();refresh();qa('.feel').forEach(sizeNote);setCover();refreshSync();
