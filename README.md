@@ -1,17 +1,20 @@
-# 推拉腿 3D 训练日志 · Vercel 云端同步版
+# 推拉腿训练日志与每日摄入
 
-零第三方依赖，直接复用原版 3D 渲染与冲突合并同步引擎，支持 iPhone 17 Pro Max（PWA 添加到主屏幕）与 Mac 双向自动同步。
+训练按 28 天计划推进。饮食按上海自然日记录，休息日、未训练日都能单独记餐。饮食页可以只写文字、只放照片，或一起记录。每餐最多 3 张照片，在浏览器内转为压缩 JPEG。照片不会自动识别食物或计算营养。常吃组合会填入可修改的参考值，空白项不参与汇总。
 
-## 5 分钟部署步骤
+## 在 Vercel 部署
 
-1. **上传到 GitHub**：在 GitHub 新建一个私有仓库（例如 `my-training-log`），把本文件夹里的全部文件（`public/`、`api/`、`vercel.json`、`package.json`）上传进去。
-2. **导入 Vercel**：在 Vercel 控制台点「+ 创建新（Add New Project）」→ 导入这个 GitHub 仓库 → 直接点击「Deploy」完成首次部署。
-3. **接入免费云数据库**：进入刚建好的 Vercel 项目 → 顶部「Storage（存储）」→ 选择免费版的 **Upstash Redis** 创建并关联到该项目（Vercel 会自动注入 `UPSTASH_REDIS_REST_URL` 和 `UPSTASH_REDIS_REST_TOKEN`）。
-4. **设置个人访问密码**：进入项目「Settings → Environment Variables（环境变量）」，新增一条：
-   - Key: `ACCESS_PASSWORD`
-   - Value: 你自己设的登录密码（例如 `Gym2026!`）
-   设置完后到「Deployments」点一次 **Redeploy** 让环境变量生效。
-5. **绑定独立域名（国内手机无 VPN 访问关键步骤）**：
-   - Vercel 默认的 `*.vercel.app` 在国内无 VPN 环境下无法直连。
-   - 进入项目「Settings → Domains」，绑定你自己的独立域名（按页面提示在域名服务商添加一条 CNAME 或 A 记录）。
-6. **iPhone 添加到桌面**：在 iPhone Safari 打开你的独立域名，输入一次密码后，点底部分享按钮 →「添加到主屏幕」，即可全屏像原生 App 一样使用，与 Mac 实时双向同步。
+1. 使用 Node.js 22 或更新的受支持版本，项目根目录保留 `package.json`、锁文件、`api/` 和 `public/`。安装依赖使用 `npm ci`。
+2. 在项目环境变量中设置 `ACCESS_PASSWORD`。云端接口需要有效的登录会话。请勿向代码库提交密码、密钥、个人备份或餐食照片。静态页面与初始模板可被公开访问，不要把私人记录写入模板。
+3. 在项目的 Storage 中创建并连接 **Private** 类型的 Vercel Blob，使用连接生成的 `BLOB_READ_WRITE_TOKEN` 或带 OIDC 授权的 `BLOB_STORE_ID`。也可以用已经连接的 Upstash Redis，环境变量为 `UPSTASH_REDIS_REST_URL` 和 `UPSTASH_REDIS_REST_TOKEN`，兼容 `KV_REST_API_URL` 和 `KV_REST_API_TOKEN`。
+4. 可选的 `TRAINING_PAUSES` 是一个 JSON 对象，键为上海日期（YYYY-MM-DD），值为原计划日（1 到 28）。它只为已登录的用户显示未训练提示，不会把那一天计入打卡，也不会移动计划。
+5. 可选的 `NUTRITION_SETTINGS` 用于在登录后提供个人配置。`targets` 数组依次为热量（kcal）、碳水、蛋白质和脂肪（g）。`presets` 为多个数组，每组依次为标题、餐次、描述和上述四项数值。
+6. 环境变量变动后重新部署。分别在训练页和饮食页核对同步状态。未连接存储时，资料只保留在这台设备当前浏览器中。已打开的页面可在断网时保存，联网后打开饮食页会补传。
+
+已有 Redis 的训练记录仍用 `ppl_training_log:v1`。若同时配置两种存储，训练优先使用 Redis，饮食优先使用私有 Blob。切换存储前应先备份并迁移数据。饮食索引按月读取，照片按记录分开存放，编辑与删除使用版本检查。
+
+## 备份与恢复
+
+- 训练页保留原有训练 JSON、CSV 和 HTML 功能。训练备份不包含餐食。
+- 饮食页的 JSON 备份包括本机已保存的餐食与压缩照片。在另一台设备上先打开要同步的月份，再导出备份。导入时按记录 ID 跳过已有项。
+- 在清理浏览器、切换域名或使用其他设备之前，分别备份两类记录。备份文件未加密，请自行妥善保管。

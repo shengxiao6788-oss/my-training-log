@@ -550,6 +550,7 @@ button.demobtn{height:36px;color:#105445;font-size:14px;white-space:nowrap;gap:5
 @media print{.bottom-nav{display:none!important}}
 
 </style>
+<link rel="stylesheet" href="/intake.css">
 </head>
 <body>
 <header><div class="topin">
@@ -563,6 +564,8 @@ button.demobtn{height:36px;color:#105445;font-size:14px;white-space:nowrap;gap:5
 <aside><div class="card" id="calendar"></div><div class="card help" id="guide"></div></aside>
 <main id="main"><div class="card pad"><h2>推拉腿 28 天训练日志</h2><p style="margin-top:10px">请将文件下载到本机后用浏览器打开。如果当前窗口仅能预览，无法填写，可以使用随附的 Word 表格。</p></div></main>
 </div>
+<section id="intake" aria-label="每日摄入" hidden></section>
+<script src="/intake.js"></script>
 <nav class="bottom-nav" id="bottomNav" aria-label="底部导航"></nav>
 <dialog id="modal" aria-labelledby="mtitle"></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -575,6 +578,9 @@ button.demobtn{height:36px;color:#105445;font-size:14px;white-space:nowrap;gap:5
 const $=id=>document.getElementById(id), q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
 const pad=i=>String(i).padStart(2,'0'), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bits={
+ meal:'M2 11h20c-.8 5-4.5 8-10 8S2.8 16 2 11m6 10h8M6 8c0-1 1-1 1-3m4 3c0-2 2-2 2-5m3 5c0-1 1-1 1-3',
+ photo:'M3 6h4l2-3h6l2 3h4v14H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+ gallery:'M3 4h18v16H3zM3 17l5-5 4 4 4-6 5 7M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0',
  pen:'M12 20h9M4 16 16.9 3.1a2.1 2.1 0 0 1 3 3L7 19l-4 1zM14.5 5.5l4 4',
  chart:'M4 19v-5m7 5V9m7 10V4M2 6l5-3',
  note:'M8 4H5a2 2 0 0 0-2 2v14h17v-7M13 4h-2M7 9h5M7 14h3m2 0 8-8-2-2-8 8-1 3z',
@@ -597,9 +603,9 @@ const seed=JSON.parse($('seed').textContent);
 const cloud=typeof location!=='undefined'&&/^(https?:)$/.test(location.protocol)&&document.documentElement.dataset.edition==='private'&&!seed.snapshot;
 let localBefore=false;
 const hostkey=cloud?'training:3d:cloud:v1':`setlog:cn28:v1:${seed.snapshot||'main'}`;
-const origHTML='<!doctype html>\n'+document.documentElement.outerHTML;
+const origHTML='<!doctype html>\n'+document.documentElement.outerHTML.replace(/<(script|link) [^>]*\/intake\.(js|css)">(<\/script>)?/g,'');
 const tp=['正式','热身','递减'], rirs=['','0','0–1','1','1–2','2','2–3','3','4','5+'],units=['重量 kg','单手 kg','辅助读数','负重 kg','重量 lb','单手 lb','器械档位'];
-const today=()=>{let x=new Date();return [x.getFullYear(),pad(x.getMonth()+1),pad(x.getDate())].join('-')};
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const names=['推日','拉日','腿日','休息日'], focus=['肩部优先','背部优先','力量与腹肌','放松与恢复'];
 const type=d=>(d-1)%4, round=d=>Math.ceil(d/4);
 const day=()=>state.days[state.day-1], ex=i=>day().ex[i], has=r=>r.ok||r.n!==''||r.w!==''||r.r!==''||r.m!=='',hasday=d=>!!(d.date||d.mins||d.sleep||d.walk||d.note||d.ex.some(x=>x.rows.some(has)));
@@ -635,6 +641,18 @@ function modal(title,s){let m=$('modal');m.innerHTML=`<div class="modalhead"><h2
 function closeModal(){if($('modal').open)$('modal').close()}
 function confirmBox(title,txt,what,label,attr=''){modal(title,`<p>${esc(txt)}</p><div class="line confirm">${btn('close','取消')}${btn(what,label,'btn solid',attr)}</div>`)}
 function options(a,v,n,render=s=>s){return a.map(k=>`<option value="${esc(k)}"${v===k?' selected':''}>${esc(render(k)||n)}</option>`).join('')}
+const hasIntake=cloud&&!!window.Intake;
+let foodOpen=false, pauses={};
+function validPauses(value) {
+ return Object.fromEntries(Object.entries(value||{}).filter(([d,n])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isInteger(n)&&n>0&&n<=28))
+}
+if(cloud)try{pauses=validPauses(JSON.parse(localStorage.getItem(hostkey+':pauses')))}catch{}
+function skipNote(current=false){
+ return Object.entries(pauses).filter(([,n])=>!current||n===state.day).map(([d,n])=>{
+  let name=names[type(n)], detail=current&&!state.days[n-1].complete?'，下次继续第 '+n+' 天':'';
+  return `<div class="skip-note">${+d.slice(5,7)} 月 ${+d.slice(8)} 日 · ${name}未训练<span>未计打卡${detail}</span></div>`
+ }).join('')
+}
 function cal(){
  let c=state.days.filter(r=>r.complete).length;
  return `<div class="cal-top"><div class="line spread"><h2 class="calhead">28 天计划</h2><span class="mini-stat">${c}<span> / 28</span></span></div>
@@ -643,7 +661,7 @@ function cal(){
  <div class="cal-grid">${['推','拉','腿','休息'].map(v=>`<div class="weekday">${v}</div>`).join('')}
  ${state.days.map((d,i)=>btn('day',pad(i+1)+(d.complete?icon('done'):''),`${type(i+1)===3?'rest ':''}${!review&&state.day===i+1?'current ':''}${d.complete?'finished':hasday(d)?'partial':''}`,`data-d="${i+1}" aria-label="第 ${i+1} 天 ${names[i%4]}${d.complete?' 已打卡':''}"`)).join('')}</div>
  <div class="legend"><span><i class="key"></i>当前</span><span><i class="key fin"></i>已打卡</span><span><i class="key part"></i>已记录</span></div></div>
- <div class="cal-bottom">${btn('resume',icon('right')+'前往下个未打卡日','',c===28?'disabled':'')}</div>`
+ ${skipNote()}<div class="cal-bottom">${btn('resume',icon('right')+'前往下个未打卡日','',c===28?'disabled':'')}</div>`
 }
 function aside(){
  $('calendar').innerHTML=cal();
@@ -724,12 +742,12 @@ function footerDay(){
  <div class="notefields">${rest?field('sleep','昨晚睡眠（小时）','如 7.5',24):field('mins','训练时长（分钟）','如 75',1440,'1')}${field('walk',rest?'散步（分钟）':'有氧（分钟）','如 15',1440,'1')}</div>
  <label class="form-field">${rest?'身体感受':'整体感受和下次调整'}<textarea data-field="note" maxlength="6000" placeholder="${rest?'酸痛是否缓解，明天准备练什么？':'今天哪个动作最顺？下次要调整重量、握距还是座椅？'}">${esc(d.note)}</textarea></label>
  <div class="finish">${d.complete?btn('undo-day','取消打卡','btn subtle')+(state.day<28?btn('day','前往第 '+pad(state.day+1)+' 天'+icon('right'),'btn solid',`data-d="${state.day+1}"`):btn('review','回顾 28 天','btn solid')):btn('finish',icon('done')+(rest?'完成休息日':'完成本日训练'),'btn solid')}</div></section>
- <p class="notice">${cloud?'私人日志会自动同步。换设备前请确认状态为「已同步」。':'离线副本仅在本机保存，换设备前请先备份。'}</p>`
+ <p class="notice">${cloud?'换设备前请确认状态为「已同步」，仅本机保存时请先备份。':'离线副本仅在本机保存，换设备前请先备份。'}</p>`
 }
 function training(){
  let d=day();
- return hero()+`<div class="mobile-save"><button class="save" data-a="sync" type="button">${blocked?'未保存':'已保存到本机'}</button>${btn('calendar',icon('cal')+'28 天计划','')}</div>`+toolbar()+
- (type(state.day)!==3?`<div class="exlist">${d.ex.map(exHTML).join('')}${btn('extra',icon('plus')+'添加动作','addex')}</div>`:`<div class="card pad restcopy"><div><h2>休息日安排</h2><p>可以散步 20–30 分钟。若酸痛仍影响动作，可以多休一天，按训练卡的顺序继续。</p></div><div><h3>饮食与恢复</h3><p>按原计划每天约 110 克蛋白质，早餐 25 克、午餐 30 克、加餐 20 克、晚餐 35 克。照常吃主食。</p></div><div><h3>本周变化</h3><p>每周在同一位置测量腰围，记录晨起体重的周平均值。</p>${btn('review','填写每周记录 '+icon('right'),'bare')}</div></div>`)+footerDay()
+ return hero()+`<div class="mobile-save"><button class="save" data-a="sync" type="button">${blocked?'未保存':'已保存到本机'}</button>${btn('calendar',icon('cal')+'28 天计划','')}</div>`+`<div id="pauseToday">${skipNote(true)}</div>`+toolbar()+
+ (type(state.day)!==3?`<div class="exlist">${d.ex.map(exHTML).join('')}${btn('extra',icon('plus')+'添加动作','addex')}</div>`:`<div class="card pad restcopy"><div><h2>休息日安排</h2><p>可以散步 20–30 分钟。若酸痛仍影响动作，可以多休一天，按训练卡的顺序继续。</p></div><div><h3>饮食与恢复</h3><p>休息日也可以记录三餐，按日查看饮食和训练安排。</p></div><div><h3>本周变化</h3><p>每周在同一位置测量腰围，记录晨起体重的周平均值。</p>${btn('review','填写每周记录 '+icon('right'),'bare')}</div></div>`)+footerDay()
 }
 
 
@@ -758,7 +776,7 @@ function reviewHTML(){
  let movements=[...new Set([...tracked,...days.flatMap(d=>d.ex.map(x=>x.name))])];
  if(!movements.includes(selectedMove))selectedMove=movements[0];
  return `<div class="reviewbar"><h1>训练回顾</h1>${btn('log','返回第 '+pad(state.day)+' 天'+icon('right'),'btn slim')}</div>
- <div class="statline"><div><b>${t} / 21</b>训练日打卡</div><div><b>${sets}</b>已完成正式组</div><div><b>${rests} / 7</b>休息日打卡</div></div>
+ ${skipNote()}<div class="statline"><div><b>${t} / 21</b>训练日打卡</div><div><b>${sets}</b>已完成正式组</div><div><b>${rests} / 7</b>休息日打卡</div></div>
  <section class="card pad recard"><div class="reviewbar"><h2>动作记录</h2><select id="moveSelect" aria-label="选择回顾动作">${options(movements,selectedMove,'')}</select></div><div id="hist">${historyHTML()}</div></section>
  <section class="card pad recard"><div class="card-title"><h2>每周变化</h2><small>每 7 个计划日一周</small></div><p class="small" style="margin-top:9px">填写晨起体重的周平均值和腰围。三项力量取本周最近一次勾选完成的首个正式组，按 kg × 次显示。侧平举记单手重量。</p>
  <div class="weekrow head"><span>周次</span><span>均重 kg</span><span>腰围 cm</span><span>高位下拉</span><span>侧平举</span><span>腿举</span></div>
@@ -767,16 +785,25 @@ function reviewHTML(){
 }
 function sizeNote(t){if(t.offsetParent){t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,innerWidth>680?43:40)+'px'}}
 function render(top=false){
- $('nav').innerHTML=btn('log',icon('pen')+'<span><span class="long">逐组</span>记录</span>',review?'':'active',`aria-pressed="${!review}"`)+btn('review',icon('chart')+'<span><span class="long">训练</span>回顾</span>',review?'active':'',`aria-pressed="${review}"`);
+ const foodTab=hasIntake?btn('food',icon('meal')+'<span>饮食</span>',foodOpen?'active':'',`aria-label="饮食 · 每日摄入" aria-pressed="${foodOpen}"`):'';
+ const activeLog=!review&&!foodOpen;
+ $('nav').innerHTML=btn('log',icon('pen')+'<span><span class="long">逐组</span>记录</span>',activeLog?'active':'',`aria-pressed="${activeLog}"`)+foodTab+btn('review',icon('chart')+'<span><span class="long">训练</span>回顾</span>',review?'active':'',`aria-pressed="${review}"`);
  $('nav').innerHTML+=btn("library",demoIcon+"动作库","","aria-label=\"3D 动作库\"");
  if($('bottomNav')){
+  $('bottomNav').classList.toggle('with-food',hasIntake);
   $('bottomNav').innerHTML=
-   btn('log',icon('pen')+'<span>记录</span>',!review?'active':'',`aria-pressed="${!review}"`)+
+   btn('log',icon('pen')+'<span>记录</span>',activeLog?'active':'',`aria-pressed="${activeLog}"`)+foodTab+
    btn('calendar',icon('cal')+'<span>日历</span>','','aria-label="28 天训练日历"')+
    btn('library',demoIcon+'<span>动作库</span>','','aria-label="3D 动作库"')+
    btn('review',icon('chart')+'<span>回顾</span>',review?'active':'',`aria-pressed="${review}"`);
  }
  $('exportBtn').innerHTML=icon('download')+'<span>备份<span class="long">与导出</span></span>';
+ q('.layout').hidden=foodOpen;
+ $('intake').hidden=!foodOpen;
+ if(foodOpen){
+  $('exportBtn').innerHTML=icon('download')+'<span>饮食备份</span>';
+  Intake.open();refreshSync();if(top)window.scrollTo(0,0);return
+ }
  $('main').innerHTML=review?reviewHTML():training();
  aside();refresh();qa('.feel').forEach(sizeNote);setCover();refreshSync();
  if(top)window.scrollTo(0,0)
@@ -786,7 +813,7 @@ function updateEx(i){
 }
 function go(n){
  if(n<1||n>28)return;
- closeModal();review=false;state.day=n;
+ closeModal();foodOpen=false;review=false;state.day=n;
  let i=day().ex.findIndex(x=>work(x).some(r=>!r.ok));
  opened=new Set([i===-1?0:i]);save();render(true)
 }
@@ -796,7 +823,7 @@ function showRules(){
  <div><h3>余力和休息</h3><p>余力指放下器械前还能标准做几次。大部分动作留 2–3 次，侧平举留 1–2 次。点动作右侧的秒数启动休息计时，区间默认取上限，可手动调整。</p></div>
  <div><h3>练三天，休一天</h3><p>每天先快走 5 分钟，首个动作轻重量热身 1–2 组。第 2 天起，前两轮每次 7 个正式组，第 3–4 轮 10 组，第 5–7 轮 11 组。每轮依次为推、拉、腿、休息。推、拉后可快走 10–15 分钟。</p></div>
  <div><h3>何时加量</h3><p>恢复良好、动作稳定再加组。所有组都能稳定做到次数上限并有余力，再加最小一档。加组当天保持原重量。出现关节痛或刺痛就停下该动作。</p></div>
- <div><h3>自动保存与备份</h3><p>${cloud?'填写后先在本机保存，联网后自动同步到同一账号。':'输入后即时在当前浏览器保存。'}日期可自行选择。训练后到页底打卡。点「备份」可下载含记录的独立 HTML、导出表格或通过 JSON 备份在其他设备恢复。</p></div>
+ <div><h3>自动保存与备份</h3><p>${cloud?'训练记录先保存在本机，连接私有存储后可跨设备同步。饮食记录和照片请在饮食页单独备份。':'输入后即时在当前浏览器保存。'}日期可自行选择。训练后到页底打卡。点「备份」可下载含记录的独立 HTML、导出表格或通过 JSON 备份在其他设备恢复。</p></div>
  <div><h3>动作参考</h3><p>动作要点参考 <a href="https://www.acefitness.org/resources/everyone/exercise-library/" target="_blank" rel="noopener noreferrer">ACE 动作库</a> 与 <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/strength-training/art-20046031" target="_blank" rel="noopener noreferrer">Mayo Clinic 力量训练演示</a>。本日志的模型和动画为独立绘制。</p></div></div>`)
 }
 function download(name,body,mime){
@@ -880,6 +907,7 @@ function editExercise(i){
  ${btn('removeex','移除此动作','btn danger',`data-i="${i}"`)}</div>`)
 }
 function handleInput(el){
+ if(el.closest('#intake'))return;
  let num=el.type==='number';if(num&&!el.validity.valid){el.setAttribute('aria-invalid','true');return}
  el.removeAttribute('aria-invalid');
  let val=num&&el.value!==''?String(Number(el.value)):el.value;
@@ -901,7 +929,7 @@ document.addEventListener('change',e=>{
  if(el.tagName==='SELECT'||el.type==='date')handleInput(el)
 });
 document.addEventListener('focusout',e=>{
- let el=e.target;if(el.type!=='number'||el.validity.valid)return;
+ let el=e.target;if(el.type!=='number'||el.validity.valid||el.closest('#intake'))return;
  let m='有效数字';if(el.min!=='')m=el.min+' 至 '+el.max+' 之间'+(el.step==='1'?'的整数':'的数字');
  toast('请输入'+m+'，无效值未保存');
  if(el.dataset.prop){let p=el.closest('.set');el.value=ex(+p.dataset.i).rows[+p.dataset.j][el.dataset.prop]}
@@ -917,12 +945,12 @@ document.addEventListener('click',async e=>{
  switch(a){
  case 'day':go(+b.dataset.d);break;
  case 'resume':{let k=state.days.findIndex(d=>!d.complete);if(k>=0)go(k+1);break}
- case 'log':case 'review':review=a==='review';render(true);break;
+ case 'food':case 'log':case 'review':foodOpen=hasIntake&&a==='food';review=a==='review';render(true);break;
  case 'calendar':modal('训练日历',cal());break;
  case 'close':closeModal();break;
  case 'rir':modal('余力怎么填',`<div class="readme"><p>做完这一组后，假如保持相同动作幅度和姿势，你觉得还能再做几次？</p><p><strong>0</strong>　已经做不出下一次标准动作。<br><strong>1–2</strong>　还能做一两次。<br><strong>3</strong>　还能做三次。</p><p>不确定时可以留空，在「感受」里写下发力位置或动作的变化。</p></div>`);break;
  case 'rules':showRules();break;
- case 'export':showData();break;
+ case 'export':if(foodOpen){closeModal();Intake.backup()}else showData();break;
  case 'snapshot':snapshot();closeModal();toast('请在下载中确认 HTML 副本');break;
  case 'csv':download('逐组记录_'+today()+'.csv',csvData(),'text/csv;charset=utf-8');closeModal();break;
  case 'backup':download('推拉腿备份_'+today()+'_'+clock()+'.json',JSON.stringify(state,null,2),'application/json');closeModal();break;
@@ -978,6 +1006,7 @@ document.addEventListener('click',async e=>{
  }
 });
 function finishDay(){
+ if(pauses[day().date]===state.day){closeModal();toast('这天已记为未训练，请选择实际训练日期');return}
  day().complete=true;save();closeModal();render();
  modal('第 '+pad(state.day)+' 天已打卡',`<div class="stack"><p>${type(state.day)===3?'休息日已完成。':'本日已勾选 '+stats(day()).hit+' 个正式组。'}之后仍可返回补充记录。</p>${state.day===28?btn('seeReview','查看训练回顾','btn solid'):btn('day','前往第 '+pad(state.day+1)+' 天 '+names[type(state.day+1)]+icon('right'),'btn solid',`data-d="${state.day+1}"`)}${btn('share',icon('copy')+'本日摘要')}${btn('close','留在本日','bare')}</div>`)
 }
@@ -1687,7 +1716,7 @@ function syncPanel(){
   }).join('')}</div>${btn('mine','冲突处用本机记录','btn solid')}${btn('remote','冲突处用云端记录','btn')}`;
  }
  modal('数据同步',`<div class="stack"><div class="syncbox"><b id="liveSync">${esc(syncText)}${syncReason?'。'+esc(syncReason):''}</b><p>${updatedWhen?'上次云端写入 '+new Date(updatedWhen).toLocaleString('zh-CN'):'还没有新的云端记录'}</p></div>${details}
- <p>在 iPhone 和 Mac 打开同一个私人网址即可自动双向同步。输入后自动提交，切回页面时自动检查更新。</p>
+ <p>接入私有存储后，iPhone 和 Mac 用同一网址登录即可同步训练记录。饮食和照片的上传状态请在饮食页查看。</p>
  <p>断网时在已打开的页面继续填写，连接恢复后会重试。离线 HTML 文件独立保存记录。要把旧记录移到这里，请在原文件导出 JSON，再在此处从备份恢复。</p>
  ${syncText==='点击登录同步'?btn('openLogin','输入访问密码','btn solid'):btn('syncnow','立即同步','btn solid')}${btn('export','备份与导入','btn')}</div>`)
 }
@@ -1735,6 +1764,18 @@ async function exchange(force=false){
  try{
   if(!navigator.onLine)throw Error('offline');
   const raw=await getServer('/api/log',{headers:{'x-log-revision':String(rev)}});
+  const updated=validPauses(raw.pauses);
+  if(JSON.stringify(updated)!==JSON.stringify(pauses)){
+   pauses=updated;
+   try{localStorage.setItem(hostkey+':pauses',JSON.stringify(updated))}catch{}
+   if($('pauseToday'))$('pauseToday').innerHTML=skipNote(true);
+   if(review) updateAfterPull();else aside();
+   if(foodOpen)Intake.refreshDate()
+  }
+  if(hasIntake)Intake.setMode(raw.localOnly?'local':'cloud',raw.nutrition);
+  if(raw.localOnly){
+   signalSync('仅本机保存','work','尚未连接私有存储，换设备或清理浏览器前请备份');return
+  }
   if(!Number.isSafeInteger(raw.revision)||raw.revision<0)throw Error('invalid');
   if(!raw.same){
    const remote=raw.body||seed;
@@ -1767,7 +1808,7 @@ async function exchange(force=false){
   if(dirtyToServer){retry=true;signalSync('待同步','work')}else signalSync('已同步')
  }catch(err){
   if(err.message==='race'){retry=true;signalSync('正在合并','work')}
-  else if(err.message==='signin'){signalSync('点击登录同步','bad','需要验证访问密码后才能同步云端');if(!loginPrompted&&!$('modal').open){loginPrompted=true;showLoginModal()}}
+  else if(err.message==='signin'){if(hasIntake)Intake.setMode('signin');signalSync('点击登录同步','bad','需要验证访问密码后才能同步云端');if(!loginPrompted&&!$('modal').open){loginPrompted=true;showLoginModal()}}
   else if(err.message==='invalid'||err.message==='size')signalSync('同步需检查','bad','已保留本机内容，请先下载备份')
   else if(err.message==='other')signalSync('另一个标签页已更改','bad','请先备份本页，再刷新')
   else signalSync('仅本机 · 待联网','bad','暂时无法连接，恢复后会自动重试')
@@ -1805,7 +1846,7 @@ function startSync(){
    other.day=state.day;state=other;saved=e.newValue;updateAfterPull();exchange()
   }catch(_){}
  });
- setInterval(()=>{if(!document.hidden)exchange()},13000);
+ setInterval(()=>{if(!document.hidden)exchange()},90000);
  exchange()
 }
 
@@ -1816,7 +1857,7 @@ let loginPrompted = false;
 function showLoginModal(msg = '') {
   closeViewer();
   modal('输入访问密码', `<div class="stack">
-    <p>验证一次后，当前设备会自动保持登录状态并同步云端记录。</p>
+    <p>验证后，这台设备会保持登录。接入私有存储后可跨设备同步。</p>
     <label class="form-field">访问密码<input id="loginPwd" type="password" autocomplete="current-password" placeholder="输入你在 Vercel 设置的 ACCESS_PASSWORD"></label>
     ${msg ? `<p style="color:#a63a1b">${esc(msg)}</p>` : ''}
     <div class="line confirm">${btn('close', '先离线查看')}${btn('doLogin', '登录并同步', 'btn solid')}</div>
@@ -1842,7 +1883,7 @@ async function submitLogin() {
       return;
     }
     closeModal();
-    toast('登录成功，正在同步云端记录');
+    toast('登录成功，正在检查同步状态');
     signalSync('同步中', 'work');
     exchange(true);
   } catch (_) {
