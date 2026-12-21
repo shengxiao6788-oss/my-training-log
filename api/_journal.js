@@ -23,7 +23,11 @@ async function read(key) {
     const raw = await cmd(['GET',key]);
     return {data:raw ? JSON.parse(raw) : null, version:raw || null};
   }
-  const result = await get(pathname(key),{access:'private',useCache:false});
+  // Compressed GET responses can have a weak ETag. Conditional updates need
+  // the original object's strong ETag, returned for the identity encoding.
+  const result = await get(pathname(key),{
+    access:'private', useCache:false, headers:{'accept-encoding':'identity'}
+  });
   if (!result) return {data:null,version:null};
   if (result.statusCode !== 200 || !result.blob.etag) throw Error('Missing blob version');
   return {data:await new Response(result.stream).json(), version:result.blob.etag};
